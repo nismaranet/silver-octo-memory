@@ -1,9 +1,11 @@
 ---
 import { getArticles, urlFor } from '../utils/sanity';
+import { getDiscordStats } from '../utils/discord';
 import Layout from '../layouts/Layout.astro';
 
 const articles = await getArticles();
 const recentArticles = articles.slice(0, 3);
+const discordStats = await getDiscordStats();
 ---
 
 <Layout animeFooter={true}>
@@ -325,12 +327,12 @@ const recentArticles = articles.slice(0, 3);
         </div>
         <!-- Stat 2 -->
         <div class="flex flex-col items-center text-center">
-          <span class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-2 tracking-tighter">150+</span>
+          <span class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-2 tracking-tighter">{discordStats.activeMembers}+</span>
           <span class="text-xs md:text-sm font-mono tracking-widest text-gray-500 uppercase">Active Members</span>
         </div>
         <!-- Stat 3 -->
         <div class="flex flex-col items-center text-center">
-          <span class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-2 tracking-tighter">17+</span>
+          <span class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-2 tracking-tighter">{discordStats.staffs}+</span>
           <span class="text-xs md:text-sm font-mono tracking-widest text-gray-500 uppercase">Professional Staffs</span>
         </div>
         <!-- Stat 4 -->

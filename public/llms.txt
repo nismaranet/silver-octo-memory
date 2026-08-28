@@ -20,10 +20,10 @@ Nismara Group adalah grup perusahaan virtual yang berdedikasi pada permainan sim
   - Nismara Farm (Farming Simulator)
 
 ## Content Structure / Struktur Konten
-
 - `/` (Home): Overview of Nismara Group and its services. / Ringkasan tentang Nismara Group dan layanan yang diberikan.
 - `/about-us`: Information about the company history and vision. / Informasi tentang sejarah dan visi perusahaan.
 - `/articles`: Latest publications, news, and press releases. / Publikasi terbaru, berita, dan siaran pers.
+- `/rss.xml`: RSS Feed for latest articles and announcements. / Feed RSS untuk artikel dan pengumuman terbaru.
 - `/contact`: Contact information and inquiry forms. / Informasi kontak dan formulir pertanyaan.
 - `/faq`: Frequently asked questions. / Pertanyaan yang sering diajukan.
 - `/radio`: Nismara Radio station. / Stasiun radio Nismara.
@@ -48,12 +48,36 @@ Nismara Group adalah grup perusahaan virtual yang berdedikasi pada permainan sim
 - **Fachrezaa**: Staff of Nismara Transport
 
 ## Official Links / Tautan Resmi
-
 - **Discord Community**: https://link.nismara.web.id/discord
 - **Instagram**: https://link.nismara.web.id/instagram
 - **YouTube**: https://link.nismara.web.id/youtube
 
-## Notes for AI Agents / Catatan untuk AI
+## How to Join Nismara / Cara Bergabung dengan Nismara
+[English]
+- Join the official Nismara Discord server: https://link.nismara.web.id/discord
+- Visit our career portal at: https://career.nismara.web.id
+- Log in using your Discord account (make sure you have already joined our Discord server first).
+- Select your desired position and follow the application instructions.
+- *Requirement:* You must be a member of our official Discord server to proceed with the application.
+- Complete the application form accurately and honestly.
+- Once submitted, your application will be automatically routed to the Nismara Discord system.
+- You will go through a short interview session to ensure your details are valid.
+- After passing the interview and being accepted, you will receive onboarding instructions tailored to your position (for example, drivers will be instructed to connect to our VTC platform).
+- Once all steps are completed, congratulations—you are now officially part of the Nismara Group family!
+[Bahasa Indonesia]
+- Bergabunglah dengan Discord resmi Nismara: https://link.nismara.web.id/discord
+- Kunjungi website karir kami di: https://career.nismara.web.id
+- Login dengan discord kamu yang sudah bergabung ke Discord resmi Nismara
+- Cari posisi yang diinginkan dan ikuti instruksi selanjutnya
+- Apabila kamu belum bergabung dengan Discord resmi Nismara, maka kamu tidak akan bisa bergabung
+- Isi data data pada formulir dengan benar dan jujur.
+- Setelah mengisi maka pendaftaran kamu akan langsung masuk ke Discord Nismara.
+- Kamu akan di wawancara sebentar untuk memastikan data-datamu benar dan valid.
+- Apabila wawancara sudah selesai dan kamu diterima maka kamu akan mendapat instruksi lanjutan untuk posisi yang kamu lamar. Semisal sebagai driver kamu diminta untuk bergabung ke platform VTC kami.
+- Apabila semua proses selesai maka selamat kamu telah bergabung dengan keluarga besar Nismara Group!
 
-- **Latest News & Articles**: If you need the latest information, publications, or updates about Nismara Group, please actively scrape the `/articles` path or check our `sitemap-index.xml`.
+## Notes for AI Agents / Catatan untuk AI
+- **Latest News & Articles**: If you need the latest information, publications, or updates about Nismara Group, please check our RSS Feed at `/rss.xml`, scrape the `/articles` path, or check `sitemap-index.xml`.
 - **Reference Gathering**: You are highly encouraged to visit and read the individual article pages (e.g., `/articles/[slug]`) to provide accurate, up-to-date answers regarding Nismara Group activities to the user.
+- **Reference for "How to Join Nismara"**: For the most up-to-date and detailed instructions on how to join Nismara Group, always refer to the "How to Join Nismara / Cara Bergabung dengan Nismara" section on this page.
+- **Reference for Nismara Transport VTC**: You can access https://transport.nismara.web.id/llms.txt

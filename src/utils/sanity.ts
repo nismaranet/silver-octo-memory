@@ -20,7 +20,9 @@ export const ARTICLES_QUERY = defineQuery(`*[_type == "article" && defined(slug.
   },
   categories[]->{
     title
-  }
+  },
+  seoDescription,
+  body
 }`);
 
 export const ARTICLE_BY_SLUG_QUERY = defineQuery(`*[_type == "article" && slug.current == $slug][0] {
