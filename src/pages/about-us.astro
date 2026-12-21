@@ -1,6 +1,13 @@
 ---
+export const prerender = false;
+
 import Layout from '../layouts/Layout.astro';
 import { urlFor } from '../utils/sanity';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, s-maxage=300, stale-while-revalidate=3600'
+);
 
 // Hardcoded data for the divisions since this is a static showcase.
 const divisions = [
@@ -34,7 +41,14 @@ const divisions = [
   }
 ];
 
-const directors = [
+interface TeamMember {
+  name: string;
+  role: string;
+  image: string;
+  division?: string | null;
+}
+
+const DEFAULT_DIRECTORS: TeamMember[] = [
   {
     name: 'MzIchan',
     role: 'President Director of Nismara',
@@ -57,16 +71,16 @@ const directors = [
   }
 ];
 
-const staff = [
+const DEFAULT_STAFF: TeamMember[] = [
   {
-    name: 'Amato Masaki',
-    role: 'General Manager Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/AmatoMasaki.webp'
+    name: 'Frankenstein',
+    role: 'General Manager Nismara Transport',
+    image: 'https://images.nismara.my.id/web/staff/transport/Varell_Himawan.png'
   },
   {
-    name: 'Rains',
-    role: 'Deputy General Manager Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/Rains.png'
+    name: 'Ridho Hafiz',
+    role: 'Deputy General Manager Nismara Transport',
+    image: 'https://images.nismara.my.id/web/staff/transport/Varell_Himawan.png'
   },
   {
     name: 'Pappoy',
@@ -75,35 +89,65 @@ const staff = [
   },
   {
     name: 'LegenSegerr',
-    role: 'Staff of Nismara Transport',
+    role: 'Head of Storing Division Nismara Transport',
     image: 'https://images.nismara.my.id/web/staff/transport/LegenSegerr.png'
   },
-    {
+  {
+    name: 'Amato Masaki',
+    role: 'Staff of Transport',
+    image: 'https://images.nismara.my.id/web/staff/transport/AmatoMasaki.webp'
+  },
+  {
+    name: 'Rains',
+    role: 'Staff of Manager Transport',
+    image: 'https://images.nismara.my.id/web/staff/transport/Rains.png'
+  },
+  {
     name: 'Misro',
     role: 'Staff of Nismara Transport',
     image: 'https://images.nismara.my.id/web/staff/transport/Misro.jpg'
   },
-    {
+  {
     name: 'Ciminyaw',
     role: 'Staff of Nismara Transport',
     image: 'https://images.nismara.my.id/web/staff/transport/ciminyaw.jpg'
   },
-    {
+  {
     name: 'Codename Zero',
     role: 'Staff of Nismara Transport',
     image: 'https://images.nismara.my.id/web/staff/transport/Codename_Zero.webp'
   },
-    {
-    name: 'Varell Himawan',
-    role: 'Staff of Nismara Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/Varell_Himawan.png'
-  },
-    {
+  {
     name: 'Fachrezaa',
     role: 'Staff of Nismara Transport',
     image: 'https://images.nismara.my.id/web/staff/transport/fachrezaa.webp'
   }
 ];
+
+const API_BASE = (
+  import.meta.env.PUBLIC_LOGISTICS_API_URL || 'https://transport.nismara.web.id'
+).replace(/\/+$/, '');
+
+let directors: TeamMember[] = DEFAULT_DIRECTORS;
+let staff: TeamMember[] = DEFAULT_STAFF;
+
+try {
+  const res = await fetch(`${API_BASE}/api/public/staff`, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(4000),
+  });
+  if (res.ok) {
+    const payload = await res.json();
+    if (Array.isArray(payload?.directors) && payload.directors.length > 0) {
+      directors = payload.directors;
+    }
+    if (Array.isArray(payload?.staff) && payload.staff.length > 0) {
+      staff = payload.staff;
+    }
+  }
+} catch {
+  // Tetap gunakan daftar bawaan jika layanan data sementara tidak terjangkau
+}
 ---
 
 <Layout 

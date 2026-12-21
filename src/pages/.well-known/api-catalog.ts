@@ -4,23 +4,35 @@ export const GET: APIRoute = async () => {
   const catalog = {
     linkset: [
       {
-        anchor: "https://nismara.web.id/api",
-        "service-desc": [
+        anchor: "https://nismara.web.id/",
+        "describedby": [
           {
-            href: "https://nismara.web.id/api/openapi.json",
-            type: "application/vnd.oai.openapi+json;version=3.0"
+            href: "https://nismara.web.id/llms.txt",
+            type: "text/plain"
           }
         ],
+        "alternate": [
+          {
+            href: "https://nismara.web.id/rss.xml",
+            type: "application/rss+xml"
+          }
+        ]
+      },
+      {
+        anchor: "https://transport.nismara.web.id/api/public/statistics",
         "service-doc": [
           {
-            href: "https://nismara.web.id/api/docs",
-            type: "text/html"
+            href: "https://transport.nismara.web.id/llms.txt",
+            type: "text/plain"
           }
-        ],
-        "status": [
+        ]
+      },
+      {
+        anchor: "https://transport.nismara.web.id/api/public/staff",
+        "service-doc": [
           {
-            href: "https://nismara.web.id/api/health",
-            type: "application/health+json"
+            href: "https://transport.nismara.web.id/llms.txt",
+            type: "text/plain"
           }
         ]
       }

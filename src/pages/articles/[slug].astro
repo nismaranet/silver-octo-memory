@@ -31,6 +31,43 @@ const generatedExcerpt = article.body?.find((b: any) => b._type === 'block' && b
 const finalDescription = article.seoDescription || generatedExcerpt;
 const finalTitle = article.seoTitle ? `${article.seoTitle} | Nismara Group` : `${article.title} | Nismara Group`;
 const authorName = article.author?.name || "Nismara Group";
+const siteOrigin = (Astro.site ? Astro.site.origin : "https://nismara.web.id").replace(/\/+$/, "");
+const articleUrl = `${siteOrigin}/articles/${slug}`;
+const publishedIso = article.publishedAt ? new Date(article.publishedAt).toISOString() : undefined;
+const modifiedIso = article._updatedAt ? new Date(article._updatedAt).toISOString() : publishedIso;
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: article.seoTitle || article.title,
+      description: finalDescription,
+      url: articleUrl,
+      inLanguage: "id-ID",
+      ...(finalOgImage ? { image: [finalOgImage] } : {}),
+      ...(publishedIso ? { datePublished: publishedIso } : {}),
+      ...(modifiedIso ? { dateModified: modifiedIso } : {}),
+      author: {
+        "@type": "Person",
+        name: authorName,
+      },
+      publisher: { "@id": `${siteOrigin}/#organization` },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": articleUrl,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Beranda", item: siteOrigin },
+        { "@type": "ListItem", position: 2, name: "Artikel", item: `${siteOrigin}/articles` },
+        { "@type": "ListItem", position: 3, name: article.title, item: articleUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout 
@@ -39,6 +76,9 @@ const authorName = article.author?.name || "Nismara Group";
   image={finalOgImage}
   type="article"
   author={authorName}
+  publishedTime={publishedIso}
+  modifiedTime={modifiedIso}
+  jsonLd={articleJsonLd}
   animeFooter={true}
 >
 <main class="bg-white dark:bg-[#050505] transition-colors min-h-screen pb-32">

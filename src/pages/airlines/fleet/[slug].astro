@@ -16,9 +16,22 @@ const aircraft = await getFleetAircraft(slug as string);
 if (!aircraft) {
   return Astro.redirect('/404');
 }
+
+const fleetDescription =
+  aircraft.description ||
+  `Spesifikasi dan informasi armada pesawat ${aircraft.name}${aircraft.manufacturer ? ` buatan ${aircraft.manufacturer}` : ''} di divisi Nismara Airlines.`;
+const fleetOgImage = aircraft.mainImage
+  ? urlFor(aircraft.mainImage).width(1200).height(630).url()
+  : '/images/nismara-airlines.webp';
 ---
 
-<Layout title={`${aircraft.name} - Nismara Airlines Fleet`} hideFooter={true} noPaddingTop={true}>
+<Layout
+  title={`${aircraft.name} | Armada Nismara Airlines`}
+  description={fleetDescription}
+  image={fleetOgImage}
+  hideFooter={true}
+  noPaddingTop={true}
+>
   <main class="bg-gray-50 dark:bg-[#0b1120] min-h-screen text-gray-900 dark:text-white selection:bg-champagne selection:text-white transition-colors duration-300">
     
     <!-- Hero Section -->

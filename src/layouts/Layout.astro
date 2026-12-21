@@ -10,20 +10,56 @@ export interface Props {
   title?: string;
   description?: string;
   image?: string;
+  url?: string;
   type?: string;
   author?: string;
   keywords?: string[];
+  noIndex?: boolean;
+  locale?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   hideFooter?: boolean;
   noPaddingTop?: boolean;
   animeFooter?: boolean;
 }
 
-const { title, description, image, type, author, keywords, hideFooter = false, noPaddingTop = false, animeFooter = false } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  url,
+  type,
+  author,
+  keywords,
+  noIndex = false,
+  locale,
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+  hideFooter = false,
+  noPaddingTop = false,
+  animeFooter = false,
+} = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="id">
 	<head>
-		<SEO title={title} description={description} image={image} type={type} author={author} keywords={keywords} />
+		<SEO
+      title={title}
+      description={description}
+      image={image}
+      url={url}
+      type={type}
+      author={author}
+      keywords={keywords}
+      noIndex={noIndex}
+      locale={locale}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      jsonLd={jsonLd}
+    />
+    <link rel="alternate" type="application/rss+xml" title="Nismara Group RSS Feed" href="/rss.xml" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

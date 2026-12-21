@@ -29,7 +29,17 @@ export default defineConfig({
 
   integrations: [
     react(),
-    sitemap(), sanity({
+    sitemap({
+      customPages: ['https://nismara.web.id/about-us'],
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        if (pathname === '/404' || pathname === '/404/') return false;
+        if (/^\/\d{4}\/\d{2}\/\d{2}\//.test(pathname)) return false;
+        if (pathname.startsWith('/api/') || pathname.startsWith('/.well-known/')) return false;
+        return true;
+      },
+    }),
+    sanity({
     projectId: PUBLIC_SANITY_PROJECT_ID || 'yi1d1k89',
     dataset: PUBLIC_SANITY_DATASET || 'production',
     apiVersion: '2024-03-15',

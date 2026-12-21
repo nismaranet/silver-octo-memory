@@ -27,11 +27,36 @@ const faqs = [
     a: 'Silakan bergabung dengan server Discord kami dan buat "Support Ticket" di kanal bantuan khusus yang telah disediakan. Tim staf dan dukungan teknis kami bersiaga 24/7 untuk membantu segala kendala teknis Anda.'
   }
 ];
+const siteOrigin = (Astro.site ? Astro.site.origin : "https://nismara.web.id").replace(/\/+$/, "");
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Beranda", item: siteOrigin },
+        { "@type": "ListItem", position: 2, name: "FAQ", item: `${siteOrigin}/faq` },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout 
-  title="FAQ - Nismara Group"
+  title="FAQ | Nismara Group"
   description="Temukan jawaban atas pertanyaan yang paling sering diajukan seputar Nismara Group, cara bergabung, dan aturan komunitas."
+  jsonLd={faqJsonLd}
 >
   <main class="bg-gray-50 dark:bg-black transition-colors min-h-screen pt-32 pb-32">
     <!-- Hero Section -->

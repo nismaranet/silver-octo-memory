@@ -5,6 +5,8 @@ dist/
 # generated types
 .astro/
 .agents/
+.codex/
+.impeccable/
 # dependencies
 node_modules/
 
@@ -24,5 +26,5 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 AGENTS.md
-
+PRODUCT.md
 .vercel/
