@@ -2,12 +2,25 @@
 export const prerender = false;
 
 import Layout from '../layouts/Layout.astro';
-import { urlFor } from '../utils/sanity';
+import {
+  LOGISTICS_API_BASE,
+  R2_ROSTER_URL,
+  fetchPublicStaffRoster,
+} from '../utils/organizationRoster';
+
+const roster = await fetchPublicStaffRoster();
+const directors = roster.directors;
+const staff = roster.staff;
 
 Astro.response.headers.set(
   'Cache-Control',
-  'public, s-maxage=300, stale-while-revalidate=3600'
+  'public, max-age=0, s-maxage=60, stale-while-revalidate=300'
 );
+Astro.response.headers.set(
+  'CDN-Cache-Control',
+  'public, s-maxage=60, stale-while-revalidate=300'
+);
+Astro.response.headers.set('X-Staff-Source', roster.source);
 
 // Hardcoded data for the divisions since this is a static showcase.
 const divisions = [
@@ -35,119 +48,11 @@ const divisions = [
   {
     name: 'Nismara World',
     category: 'Gaming Ecosystem',
-    description: 'Kumpulan sub-divisi untuk permainan dunia terbuka dan simulasi spesifik. Terdiri dari Rice Kencur (Minecraft), BLCK (GTA V & Action), dan Nismara Farm (Farming Simulator).',
+    description: 'Kumpulan sub-divisi untuk permainan dunia terbuka dan simulasi spesifik. Terdiri dari Rice Kencur (Minecraft), BLCK (GTA V & Action), Nismara Farm (Farming Simulator), dan Nismara Fishing Club (Fishing Planet).',
     url: '#',
     image: '/images/farming-simulator.webp'
   }
 ];
-
-interface TeamMember {
-  name: string;
-  role: string;
-  image: string;
-  division?: string | null;
-}
-
-const DEFAULT_DIRECTORS: TeamMember[] = [
-  {
-    name: 'MzIchan',
-    role: 'President Director of Nismara',
-    image: 'https://images.nismara.my.id/web/staff/directors/Mzichan.webp'
-  },
-  {
-    name: 'Sury0',
-    role: 'Chief Executive Officer of Nismara World',
-    image: 'https://images.nismara.my.id/web/staff/directors/5uryo.webp'
-  },
-  {
-    name: 'Lemper',
-    role: 'Chief Technology Officer of Nismara',
-    image: 'https://images.nismara.my.id/web/staff/directors/Lemper.webp'
-  },
-  {
-    name: 'Upie',
-    role: 'Chief Operating Officer of Nismara',
-    image: 'https://images.nismara.my.id/web/staff/directors/Upie.jpg'
-  }
-];
-
-const DEFAULT_STAFF: TeamMember[] = [
-  {
-    name: 'Frankenstein',
-    role: 'General Manager Nismara Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/Varell_Himawan.png'
-  },
-  {
-    name: 'Ridho Hafiz',
-    role: 'Deputy General Manager Nismara Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/Varell_Himawan.png'
-  },
-  {
-    name: 'Pappoy',
-    role: 'General Manager Racing',
-    image: 'https://images.nismara.my.id/web/staff/transport/Pappoy.webp'
-  },
-  {
-    name: 'LegenSegerr',
-    role: 'Head of Storing Division Nismara Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/LegenSegerr.png'
-  },
-  {
-    name: 'Amato Masaki',
-    role: 'Staff of Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/AmatoMasaki.webp'
-  },
-  {
-    name: 'Rains',
-    role: 'Staff of Manager Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/Rains.png'
-  },
-  {
-    name: 'Misro',
-    role: 'Staff of Nismara Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/Misro.jpg'
-  },
-  {
-    name: 'Ciminyaw',
-    role: 'Staff of Nismara Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/ciminyaw.jpg'
-  },
-  {
-    name: 'Codename Zero',
-    role: 'Staff of Nismara Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/Codename_Zero.webp'
-  },
-  {
-    name: 'Fachrezaa',
-    role: 'Staff of Nismara Transport',
-    image: 'https://images.nismara.my.id/web/staff/transport/fachrezaa.webp'
-  }
-];
-
-const API_BASE = (
-  import.meta.env.PUBLIC_LOGISTICS_API_URL || 'https://transport.nismara.web.id'
-).replace(/\/+$/, '');
-
-let directors: TeamMember[] = DEFAULT_DIRECTORS;
-let staff: TeamMember[] = DEFAULT_STAFF;
-
-try {
-  const res = await fetch(`${API_BASE}/api/public/staff`, {
-    headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(4000),
-  });
-  if (res.ok) {
-    const payload = await res.json();
-    if (Array.isArray(payload?.directors) && payload.directors.length > 0) {
-      directors = payload.directors;
-    }
-    if (Array.isArray(payload?.staff) && payload.staff.length > 0) {
-      staff = payload.staff;
-    }
-  }
-} catch {
-  // Tetap gunakan daftar bawaan jika layanan data sementara tidak terjangkau
-}
 ---
 
 <Layout 
@@ -332,7 +237,14 @@ anggota dapat mengeksplorasi minat mereka dalam lingkungan yang suportif, realis
           <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400 mb-4">Leadership</p>
           <h2 class="text-4xl md:text-5xl font-light text-gray-900 dark:text-white tracking-tight mb-16">Meet the Directors</h2>
           
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div
+            id="directors-grid"
+            data-staff-source={roster.source}
+            data-updated-at={roster.updatedAt || ''}
+            data-api-url={`${LOGISTICS_API_BASE}/api/public/staff`}
+            data-r2-url={R2_ROSTER_URL}
+            class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center"
+          >
             {directors.map((person, i) => (
               <div class={`group flex flex-col items-center gap-6 reveal delay-${(i % 4) * 100}`}>
                 <div class="w-full max-w-[512px] aspect-square overflow-hidden bg-gray-100 dark:bg-gray-900 rounded-[2rem] border border-black/5 dark:border-white/10 shadow-xl relative">
@@ -353,7 +265,7 @@ anggota dapat mengeksplorasi minat mereka dalam lingkungan yang suportif, realis
           <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400 mb-4">The Team</p>
           <h2 class="text-4xl md:text-5xl font-light text-gray-900 dark:text-white tracking-tight mb-16">Our Proud Staff</h2>
           
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-8">
+          <div id="staff-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-8">
             {staff.map((person, i) => (
               <div class={`group flex flex-col gap-4 reveal delay-${(i % 4) * 100}`}>
                 <div class="aspect-square w-full overflow-hidden bg-gray-100 dark:bg-gray-900 rounded-sm rounded-tl-[2rem] rounded-br-[2rem]">
@@ -385,4 +297,148 @@ anggota dapat mengeksplorasi minat mereka dalam lingkungan yang suportif, realis
     </section>
     
   </main>
+
+  <script>
+    (function syncLiveOrganizationRoster() {
+      const directorsGrid = document.getElementById('directors-grid');
+      const staffGrid = document.getElementById('staff-grid');
+      if (!directorsGrid || !staffGrid) return;
+
+      const ssrSource = directorsGrid.getAttribute('data-staff-source') || 'fallback';
+      const ssrUpdatedAt = directorsGrid.getAttribute('data-updated-at') || '';
+      const apiUrl = directorsGrid.getAttribute('data-api-url') || '';
+      const r2Url = directorsGrid.getAttribute('data-r2-url') || '';
+
+      function isSafeUrl(url: unknown): url is string {
+        if (typeof url !== 'string') return false;
+        const trimmed = url.trim();
+        return (
+          trimmed.startsWith('https://') ||
+          trimmed.startsWith('http://') ||
+          trimmed.startsWith('/')
+        );
+      }
+
+      // Tanpa kelas .reveal agar kartu yang diperbarui langsung tampil (opacity: 1)
+      function buildDirectorCard(person: { name?: string; role?: string; image?: string }) {
+        const card = document.createElement('div');
+        card.className = 'group flex flex-col items-center gap-6';
+
+        const frame = document.createElement('div');
+        frame.className =
+          'w-full max-w-[512px] aspect-square overflow-hidden bg-gray-100 dark:bg-gray-900 rounded-[2rem] border border-black/5 dark:border-white/10 shadow-xl relative';
+
+        const overlay = document.createElement('div');
+        overlay.className =
+          'absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none';
+
+        const img = document.createElement('img');
+        img.src = isSafeUrl(person.image) ? person.image : '';
+        img.alt = String(person.name || '');
+        img.className =
+          'w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 relative z-0';
+
+        frame.appendChild(overlay);
+        frame.appendChild(img);
+
+        const meta = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.className = 'text-xl font-medium text-gray-900 dark:text-white mb-1 tracking-tight';
+        h3.textContent = String(person.name || '');
+
+        const p = document.createElement('p');
+        p.className =
+          'text-xs font-mono text-primary-600 dark:text-primary-400 uppercase tracking-wider';
+        p.textContent = String(person.role || '');
+
+        meta.appendChild(h3);
+        meta.appendChild(p);
+        card.appendChild(frame);
+        card.appendChild(meta);
+        return card;
+      }
+
+      function buildStaffCard(person: { name?: string; role?: string; image?: string }) {
+        const card = document.createElement('div');
+        card.className = 'group flex flex-col gap-4';
+
+        const frame = document.createElement('div');
+        frame.className =
+          'aspect-square w-full overflow-hidden bg-gray-100 dark:bg-gray-900 rounded-sm rounded-tl-[2rem] rounded-br-[2rem]';
+
+        const img = document.createElement('img');
+        img.src = isSafeUrl(person.image) ? person.image : '';
+        img.alt = String(person.name || '');
+        img.className =
+          'w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700';
+
+        frame.appendChild(img);
+
+        const meta = document.createElement('div');
+        meta.className = 'text-center';
+
+        const h3 = document.createElement('h3');
+        h3.className = 'text-lg font-medium text-gray-900 dark:text-white mb-1 tracking-tight';
+        h3.textContent = String(person.name || '');
+
+        const p = document.createElement('p');
+        p.className = 'text-[10px] md:text-xs font-mono text-gray-500 uppercase tracking-wider';
+        p.textContent = String(person.role || '');
+
+        meta.appendChild(h3);
+        meta.appendChild(p);
+        card.appendChild(frame);
+        card.appendChild(meta);
+        return card;
+      }
+
+      async function fetchLive(url: string) {
+        if (!url) return null;
+        try {
+          const res = await fetch(url, {
+            cache: 'no-store',
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) return null;
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (!ct.includes('json')) return null;
+          const data = await res.json();
+          if (
+            (Array.isArray(data?.directors) && data.directors.length > 0) ||
+            (Array.isArray(data?.staff) && data.staff.length > 0)
+          ) {
+            return data;
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      }
+
+      async function run() {
+        const live = (await fetchLive(apiUrl)) || (await fetchLive(r2Url));
+        if (!live) return;
+
+        const liveUpdatedAt = typeof live.updatedAt === 'string' ? live.updatedAt : '';
+        const needsUpdate =
+          ssrSource === 'fallback' ||
+          (liveUpdatedAt && liveUpdatedAt !== ssrUpdatedAt);
+
+        if (!needsUpdate) return;
+
+        if (Array.isArray(live.directors) && live.directors.length > 0) {
+          directorsGrid.replaceChildren(...live.directors.map(buildDirectorCard));
+        }
+        if (Array.isArray(live.staff) && live.staff.length > 0) {
+          staffGrid.replaceChildren(...live.staff.map(buildStaffCard));
+        }
+        directorsGrid.setAttribute('data-staff-source', 'client-live');
+        if (liveUpdatedAt) {
+          directorsGrid.setAttribute('data-updated-at', liveUpdatedAt);
+        }
+      }
+
+      run();
+    })();
+  </script>
 </Layout>
