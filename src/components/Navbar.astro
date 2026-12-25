@@ -1,5 +1,194 @@
 ---
-import { Plane, Truck, Flag, Wheat, Globe, Crosshair, Home, Info, Radio, Layers, Newspaper, Mail } from 'lucide-react';
+import { Plane, Truck, Flag, Wheat, Globe, Crosshair, Fish, Home, Info, Radio, Layers, Newspaper, Mail } from 'lucide-react';
+
+export type NavTheme =
+  | 'default'
+  | 'airlines'
+  | 'blck'
+  | 'farm'
+  | 'rice-kencur'
+  | 'fishingclub';
+
+export interface Props {
+  theme?: NavTheme;
+}
+
+const { theme = 'default' } = Astro.props;
+
+interface NavThemeConfig {
+  isDark: boolean;
+  header: string;
+  link: string;
+  linkActive: string;
+  underline: string;
+  cta: string;
+  dropdown: string;
+  dropdownItemHover: string;
+  dropdownItemActive: string;
+  dropdownIconBox: string;
+  dropdownTitle: string;
+  dropdownDesc: string;
+  dropdownFooter: string;
+  dropdownFooterLink: string;
+  mobileBtn: string;
+  mobilePanel: string;
+  mobileDivider: string;
+  mobileSectionLabel: string;
+  mobileLink: string;
+  mobileLinkActive: string;
+  mobileDivIcon: string;
+  mobileDivTitle: string;
+}
+
+const NAV_THEMES: Record<NavTheme, NavThemeConfig> = {
+  default: {
+    isDark: false,
+    header: 'bg-white/80 border-gray-100',
+    link: 'text-gray-600 hover:text-primary-600',
+    linkActive: 'text-primary-600',
+    underline: 'after:bg-primary-600',
+    cta: 'bg-primary-600 hover:bg-primary-700 text-white shadow-primary-600/20',
+    dropdown: 'bg-white border-gray-100 shadow-2xl',
+    dropdownItemHover: 'hover:bg-gray-50',
+    dropdownItemActive: 'bg-primary-50/70 ring-1 ring-primary-200',
+    dropdownIconBox: 'bg-primary-50 text-primary-600',
+    dropdownTitle: 'text-gray-900 group-hover/item:text-primary-600',
+    dropdownDesc: 'text-gray-500',
+    dropdownFooter: 'bg-gray-50 border-gray-100 text-gray-500',
+    dropdownFooterLink: 'text-primary-600',
+    mobileBtn: 'text-gray-600 hover:bg-gray-100',
+    mobilePanel: 'bg-white border-gray-100',
+    mobileDivider: 'border-gray-100',
+    mobileSectionLabel: 'text-gray-400',
+    mobileLink: 'text-gray-700 hover:bg-gray-50',
+    mobileLinkActive: 'bg-primary-50 text-primary-600',
+    mobileDivIcon: 'text-primary-600',
+    mobileDivTitle: 'text-gray-900',
+  },
+  airlines: {
+    isDark: true,
+    header: 'bg-[#070b15]/80 border-[#d4af37]/20',
+    link: 'text-slate-300 hover:text-[#d4af37]',
+    linkActive: 'text-[#d4af37]',
+    underline: 'after:bg-[#d4af37]',
+    cta: 'bg-[#d4af37] hover:bg-[#e5c158] text-[#070b15] font-semibold shadow-[#d4af37]/20',
+    dropdown: 'bg-[#0b1120] border-[#d4af37]/20 shadow-2xl shadow-black/60',
+    dropdownItemHover: 'hover:bg-white/5',
+    dropdownItemActive: 'bg-[#d4af37]/10 ring-1 ring-[#d4af37]/30',
+    dropdownIconBox: 'bg-[#d4af37]/15 text-[#d4af37]',
+    dropdownTitle: 'text-slate-100 group-hover/item:text-[#d4af37]',
+    dropdownDesc: 'text-slate-400',
+    dropdownFooter: 'bg-[#070b15] border-white/10 text-slate-400',
+    dropdownFooterLink: 'text-[#d4af37]',
+    mobileBtn: 'text-slate-200 hover:bg-white/10',
+    mobilePanel: 'bg-[#0b1120] border-[#d4af37]/20',
+    mobileDivider: 'border-white/10',
+    mobileSectionLabel: 'text-slate-400',
+    mobileLink: 'text-slate-200 hover:bg-white/5',
+    mobileLinkActive: 'bg-[#d4af37]/15 text-[#d4af37]',
+    mobileDivIcon: 'text-[#d4af37]',
+    mobileDivTitle: 'text-slate-100',
+  },
+  blck: {
+    isDark: true,
+    header: 'bg-[#050505]/85 border-red-900/40',
+    link: 'text-zinc-300 hover:text-red-500',
+    linkActive: 'text-red-500',
+    underline: 'after:bg-red-500',
+    cta: 'bg-red-600 hover:bg-red-500 text-white font-semibold shadow-red-600/25',
+    dropdown: 'bg-[#0a0a0a] border-red-900/40 shadow-2xl shadow-black/80',
+    dropdownItemHover: 'hover:bg-red-950/30',
+    dropdownItemActive: 'bg-red-950/50 ring-1 ring-red-600/40',
+    dropdownIconBox: 'bg-red-950/60 text-red-500',
+    dropdownTitle: 'text-zinc-100 group-hover/item:text-red-400',
+    dropdownDesc: 'text-zinc-400',
+    dropdownFooter: 'bg-[#050505] border-red-900/30 text-zinc-400',
+    dropdownFooterLink: 'text-red-500',
+    mobileBtn: 'text-zinc-200 hover:bg-white/10',
+    mobilePanel: 'bg-[#0a0a0a] border-red-900/40',
+    mobileDivider: 'border-red-900/30',
+    mobileSectionLabel: 'text-zinc-400',
+    mobileLink: 'text-zinc-200 hover:bg-white/5',
+    mobileLinkActive: 'bg-red-950/50 text-red-400',
+    mobileDivIcon: 'text-red-500',
+    mobileDivTitle: 'text-zinc-100',
+  },
+  farm: {
+    isDark: true,
+    header: 'bg-[#0d120e]/85 border-green-900/50',
+    link: 'text-green-100/80 hover:text-amber-400',
+    linkActive: 'text-amber-400',
+    underline: 'after:bg-amber-400',
+    cta: 'bg-amber-500 hover:bg-amber-400 text-[#0d120e] font-semibold shadow-amber-500/20',
+    dropdown: 'bg-[#0f1711] border-green-900/60 shadow-2xl shadow-black/70',
+    dropdownItemHover: 'hover:bg-green-950/60',
+    dropdownItemActive: 'bg-amber-500/15 ring-1 ring-amber-400/30',
+    dropdownIconBox: 'bg-green-950 text-amber-400',
+    dropdownTitle: 'text-green-50 group-hover/item:text-amber-400',
+    dropdownDesc: 'text-green-200/60',
+    dropdownFooter: 'bg-[#0a0f0b] border-green-900/40 text-green-200/60',
+    dropdownFooterLink: 'text-amber-400',
+    mobileBtn: 'text-green-100 hover:bg-white/10',
+    mobilePanel: 'bg-[#0f1711] border-green-900/60',
+    mobileDivider: 'border-green-900/40',
+    mobileSectionLabel: 'text-green-300/60',
+    mobileLink: 'text-green-100 hover:bg-white/5',
+    mobileLinkActive: 'bg-amber-500/15 text-amber-400',
+    mobileDivIcon: 'text-amber-400',
+    mobileDivTitle: 'text-green-50',
+  },
+  'rice-kencur': {
+    isDark: true,
+    header: 'bg-[#0f172a]/85 border-emerald-500/20',
+    link: 'text-slate-300 hover:text-emerald-400',
+    linkActive: 'text-emerald-400',
+    underline: 'after:bg-emerald-400',
+    cta: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold shadow-emerald-500/20',
+    dropdown: 'bg-[#0f172a] border-emerald-500/20 shadow-2xl shadow-black/70',
+    dropdownItemHover: 'hover:bg-slate-800/70',
+    dropdownItemActive: 'bg-emerald-500/15 ring-1 ring-emerald-400/30',
+    dropdownIconBox: 'bg-emerald-950 text-emerald-400',
+    dropdownTitle: 'text-slate-100 group-hover/item:text-emerald-400',
+    dropdownDesc: 'text-slate-400',
+    dropdownFooter: 'bg-slate-950/70 border-slate-800 text-slate-400',
+    dropdownFooterLink: 'text-emerald-400',
+    mobileBtn: 'text-slate-200 hover:bg-white/10',
+    mobilePanel: 'bg-[#0f172a] border-emerald-500/20',
+    mobileDivider: 'border-slate-800',
+    mobileSectionLabel: 'text-slate-400',
+    mobileLink: 'text-slate-200 hover:bg-slate-800/70',
+    mobileLinkActive: 'bg-emerald-500/15 text-emerald-400',
+    mobileDivIcon: 'text-emerald-400',
+    mobileDivTitle: 'text-slate-100',
+  },
+  fishingclub: {
+    isDark: false,
+    header: 'bg-[#f0f9ff]/85 border-sky-200/80',
+    link: 'text-[#0c2340]/80 hover:text-[#0284c7]',
+    linkActive: 'text-[#0284c7]',
+    underline: 'after:bg-[#0284c7]',
+    cta: 'bg-[#f97316] hover:bg-[#ea580c] text-white font-semibold shadow-orange-500/25',
+    dropdown: 'bg-white border-sky-200 shadow-2xl shadow-sky-900/10',
+    dropdownItemHover: 'hover:bg-sky-50/80',
+    dropdownItemActive: 'bg-sky-50 ring-1 ring-sky-200',
+    dropdownIconBox: 'bg-sky-100/80 text-[#0284c7]',
+    dropdownTitle: 'text-[#0c2340] group-hover/item:text-[#0284c7]',
+    dropdownDesc: 'text-slate-500',
+    dropdownFooter: 'bg-[#f0f9ff] border-sky-100 text-slate-500',
+    dropdownFooterLink: 'text-[#0284c7]',
+    mobileBtn: 'text-[#0c2340] hover:bg-sky-100/80',
+    mobilePanel: 'bg-white border-sky-200',
+    mobileDivider: 'border-sky-100',
+    mobileSectionLabel: 'text-slate-400',
+    mobileLink: 'text-[#0c2340] hover:bg-sky-50',
+    mobileLinkActive: 'bg-sky-50 text-[#0284c7]',
+    mobileDivIcon: 'text-[#0284c7]',
+    mobileDivTitle: 'text-[#0c2340]',
+  },
+};
+
+const t = NAV_THEMES[theme] ?? NAV_THEMES.default;
+const isDivisionRoute = theme !== 'default';
 
 const navLinks = [
   { name: 'Home', href: '/', icon: Home },
@@ -47,78 +236,87 @@ const divisions = [
     desc: 'Action & strategy', 
     icon: Crosshair
   },
+  { 
+    name: 'Nismara Fishing Club', 
+    href: '/fishingclub', 
+    desc: 'Fishing Planet community', 
+    icon: Fish
+  },
 ];
 ---
 
-<header class="absolute w-full top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-gray-100 dark:border-slate-800 transition-colors duration-300">
+<header class={`absolute w-full top-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${t.header}`}>
   <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
     <a href="/" class="group transition-transform hover:scale-105">
-      <img src="/images/nismara-group-logo.png" alt="Nismara Group" class="h-8 md:h-10 w-auto dark:hidden" />
-      <img src="/images/nismara-group-logo-white.png" alt="Nismara Group" class="h-8 md:h-10 w-auto hidden dark:block" />
+      <img
+        src={t.isDark ? '/images/nismara-group-logo-white.png' : '/images/nismara-group-logo.png'}
+        alt="Nismara Group"
+        class="h-8 md:h-10 w-auto"
+      />
     </a>
     
     <nav class="hidden md:flex items-center gap-6 lg:gap-8">
       {navLinks.map(link => {
         const Icon = link.icon;
-        const isActive = link.href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(link.href) && link.href !== '#';
+        const isActive = link.isDropdown
+          ? isDivisionRoute
+          : link.href === '/'
+            ? Astro.url.pathname === '/'
+            : Astro.url.pathname.startsWith(link.href) && link.href !== '#';
         
         return link.isDropdown ? (
           <div class="relative group">
-            <button class={`flex items-center gap-1.5 text-sm font-medium transition-colors py-2 ${isActive ? 'text-primary-600 dark:text-primary-400' : 'text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400'}`}>
+            <button class={`flex items-center gap-1.5 text-sm font-medium transition-colors py-2 ${isActive ? t.linkActive : t.link}`}>
               <Icon className="w-4 h-4" />
               {link.name}
               <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
             </button>
-            <div class="absolute top-full left-1/2 -translate-x-1/2 w-[500px] bg-white dark:bg-slate-900 shadow-2xl dark:shadow-slate-900/80 rounded-2xl border border-gray-100 dark:border-slate-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 overflow-hidden">
+            <div class={`absolute top-full left-1/2 -translate-x-1/2 w-[500px] rounded-2xl border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 overflow-hidden ${t.dropdown}`}>
               <div class="p-6 grid grid-cols-2 gap-4">
                 {divisions.map(div => {
                   const DivIcon = div.icon;
+                  const isCurrentDiv = !div.href.startsWith('http') && Astro.url.pathname.startsWith(div.href);
                   return (
-                    <a href={div.href} target={div.href.startsWith('http') ? '_blank' : '_self'} class="flex items-start p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-colors group/item">
-                      <div class="p-2.5 rounded-lg bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 mr-4 shrink-0">
+                    <a
+                      href={div.href}
+                      target={div.href.startsWith('http') ? '_blank' : '_self'}
+                      class={`flex items-start p-4 rounded-xl transition-colors group/item ${isCurrentDiv ? t.dropdownItemActive : t.dropdownItemHover}`}
+                    >
+                      <div class={`p-2.5 rounded-lg mr-4 shrink-0 ${t.dropdownIconBox}`}>
                         <DivIcon className="w-6 h-6" />
                       </div>
                       <div>
-                        <h4 class="text-sm font-bold text-gray-900 dark:text-white group-hover/item:text-primary-600 dark:group-hover/item:text-primary-400 transition-colors mb-0.5">{div.name}</h4>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{div.desc}</p>
+                        <h4 class={`text-sm font-bold transition-colors mb-0.5 ${t.dropdownTitle}`}>{div.name}</h4>
+                        <p class={`text-xs leading-relaxed ${t.dropdownDesc}`}>{div.desc}</p>
                       </div>
                     </a>
                   )
                 })}
               </div>
-              <div class="bg-gray-50 dark:bg-slate-800/50 p-4 border-t border-gray-100 dark:border-slate-800 flex justify-between items-center">
-                <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Discover the Nismara ecosystem</span>
-                <a href="/about-us" class="text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline">Learn more &rarr;</a>
+              <div class={`p-4 border-t flex justify-between items-center ${t.dropdownFooter}`}>
+                <span class="text-xs font-medium">Discover the Nismara ecosystem</span>
+                <a href="/about-us" class={`text-xs font-semibold hover:underline ${t.dropdownFooterLink}`}>Learn more &rarr;</a>
               </div>
             </div>
           </div>
         ) : (
           <a 
             href={link.href} 
-            class={`flex items-center gap-1.5 text-sm font-medium transition-colors relative py-2 ${isActive ? 'text-primary-600 dark:text-primary-400' : 'text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400'} after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-primary-600 dark:after:bg-primary-400 after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100 ${isActive ? 'after:scale-x-100 after:origin-bottom-left' : ''}`}
+            class={`flex items-center gap-1.5 text-sm font-medium transition-colors relative py-2 ${isActive ? t.linkActive : t.link} after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 ${t.underline} after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100 ${isActive ? 'after:scale-x-100 after:origin-bottom-left' : ''}`}
           >
             <Icon className="w-4 h-4" />
             {link.name}
           </a>
         )
       })}
-      <a href="https://career.nismara.web.id" target="_blank" class="px-5 py-2.5 bg-primary-600 text-white text-sm font-medium rounded-full shadow-md shadow-primary-600/20 hover:bg-primary-700 transition-all hover:-translate-y-0.5">
+      <a href="https://career.nismara.web.id" target="_blank" class={`px-5 py-2.5 text-sm font-medium rounded-full shadow-md transition-all hover:-translate-y-0.5 ${t.cta}`}>
         Join Us
       </a>
     </nav>
     
-    <!-- Global Actions -->
-    <div class="flex items-center gap-2 md:gap-4">
-      <button id="theme-toggle" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 focus:outline-none transition-colors" aria-label="Toggle Dark Mode">
-        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-        </svg>
-        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-        </svg>
-      </button>
-
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 focus:outline-none transition-colors" aria-label="Toggle Mobile Menu">
+    <!-- Mobile Menu Trigger -->
+    <div class="flex md:hidden items-center">
+      <button id="mobile-menu-btn" class={`p-2 rounded-lg focus:outline-none transition-colors ${t.mobileBtn}`} aria-label="Toggle Mobile Menu">
         <svg id="menu-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
         <svg id="menu-icon-close" class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
@@ -126,23 +324,28 @@ const divisions = [
   </div>
 
   <!-- Mobile Menu Panel -->
-  <div id="mobile-menu-panel" class="absolute top-full left-0 w-full bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 shadow-2xl transition-all duration-300 transform origin-top scale-y-0 opacity-0 hidden flex-col max-h-[85vh] overflow-y-auto">
+  <div id="mobile-menu-panel" class={`absolute top-full left-0 w-full border-b shadow-2xl transition-all duration-300 transform origin-top scale-y-0 opacity-0 hidden flex-col max-h-[85vh] overflow-y-auto ${t.mobilePanel}`}>
     <div class="p-6 flex flex-col gap-4">
       {navLinks.map(link => {
         const Icon = link.icon;
         const isActive = link.href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(link.href) && link.href !== '#';
         
         return link.isDropdown ? (
-          <div class="flex flex-col gap-3 pb-2 border-b border-gray-100 dark:border-slate-800 last:border-0">
-            <span class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">{link.name}</span>
-            <div class="flex flex-col gap-2 pl-3 border-l-2 border-gray-100 dark:border-slate-800">
+          <div class={`flex flex-col gap-3 pb-2 border-b last:border-0 ${t.mobileDivider}`}>
+            <span class={`text-xs font-bold uppercase tracking-wider ${t.mobileSectionLabel}`}>{link.name}</span>
+            <div class={`flex flex-col gap-2 pl-3 border-l-2 ${t.mobileDivider}`}>
               {divisions.map(div => {
                 const DivIcon = div.icon;
+                const isCurrentDiv = !div.href.startsWith('http') && Astro.url.pathname.startsWith(div.href);
                 return (
-                  <a href={div.href} target={div.href.startsWith('http') ? '_blank' : '_self'} class="flex items-center gap-4 p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors">
-                    <DivIcon className="w-5 h-5 text-primary-600 dark:text-primary-400 shrink-0" />
+                  <a
+                    href={div.href}
+                    target={div.href.startsWith('http') ? '_blank' : '_self'}
+                    class={`flex items-center gap-4 p-2 rounded-xl transition-colors ${isCurrentDiv ? t.mobileLinkActive : t.mobileLink}`}
+                  >
+                    <DivIcon className={`w-5 h-5 shrink-0 ${t.mobileDivIcon}`} />
                     <div>
-                      <h4 class="text-sm font-bold text-gray-900 dark:text-white">{div.name}</h4>
+                      <h4 class={`text-sm font-bold ${isCurrentDiv ? '' : t.mobileDivTitle}`}>{div.name}</h4>
                     </div>
                   </a>
                 )
@@ -150,13 +353,13 @@ const divisions = [
             </div>
           </div>
         ) : (
-          <a href={link.href} class={`flex items-center gap-3 p-3 rounded-xl transition-colors ${isActive ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800'}`}>
+          <a href={link.href} class={`flex items-center gap-3 p-3 rounded-xl transition-colors ${isActive ? t.mobileLinkActive : t.mobileLink}`}>
             <Icon className="w-5 h-5 shrink-0" />
             <span class="font-semibold">{link.name}</span>
           </a>
         )
       })}
-      <a href="https://career.nismara.web.id" target="_blank" class="mt-4 flex items-center justify-center gap-2 p-3.5 bg-primary-600 text-white font-bold rounded-xl shadow-md active:scale-95 transition-transform">
+      <a href="https://career.nismara.web.id" target="_blank" class={`mt-4 flex items-center justify-center gap-2 p-3.5 font-bold rounded-xl shadow-md active:scale-95 transition-transform ${t.cta}`}>
         Join Us
       </a>
     </div>
@@ -164,29 +367,6 @@ const divisions = [
 </header>
 
 <script>
-  const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-  const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-  const themeToggleBtn = document.getElementById('theme-toggle');
-
-  if (localStorage.getItem('theme') === 'dark') {
-    themeToggleLightIcon?.classList.remove('hidden');
-  } else {
-    themeToggleDarkIcon?.classList.remove('hidden');
-  }
-
-  themeToggleBtn?.addEventListener('click', function() {
-    themeToggleDarkIcon?.classList.toggle('hidden');
-    themeToggleLightIcon?.classList.toggle('hidden');
-
-    if (localStorage.getItem('theme') === 'light' || !localStorage.getItem('theme')) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  });
-
   // Mobile Menu Toggle
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenuPanel = document.getElementById('mobile-menu-panel');

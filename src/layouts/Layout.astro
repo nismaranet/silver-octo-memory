@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import Navbar from '../components/Navbar.astro';
+import Navbar, { type NavTheme } from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import AnimeFooter from '../components/AnimeFooter.astro';
 import SEO from '../components/SEO.astro';
@@ -22,6 +22,7 @@ export interface Props {
   hideFooter?: boolean;
   noPaddingTop?: boolean;
   animeFooter?: boolean;
+  navTheme?: NavTheme;
 }
 
 const {
@@ -40,6 +41,7 @@ const {
   hideFooter = false,
   noPaddingTop = false,
   animeFooter = false,
+  navTheme = 'default',
 } = Astro.props;
 ---
 <!doctype html>
@@ -79,23 +81,14 @@ const {
     )}
 
     <script is:inline>
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
-        return 'light'; // Default to white/light as requested
-      })();
-    
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      window.localStorage.setItem('theme', theme);
+      document.documentElement.classList.remove('dark');
+      try {
+        window.localStorage.removeItem('theme');
+      } catch {}
     </script>
 	</head>
-	<body class={`bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 ${noPaddingTop ? '' : 'pt-20'}`}>
-		<Navbar />
+	<body class={`bg-white text-gray-900 transition-colors duration-300 ${noPaddingTop ? '' : 'pt-20'}`}>
+		<Navbar theme={navTheme} />
 		<slot />
 		{!hideFooter && (animeFooter ? <AnimeFooter /> : <Footer />)}
     <PromoModal />
