@@ -1,0 +1,918 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  Headphones,
+  Compass,
+  Trophy,
+  Waves,
+  Fish,
+  Anchor,
+  ChevronDown,
+  ArrowRight,
+  MapPin,
+  Clock,
+  Check,
+} from 'lucide-react';
+
+const activities = [
+  {
+    icon: 'voice',
+    tag: 'Hangout',
+    title: 'Mabar Chill di Voice',
+    desc: 'Nongkrong bareng di voice channel sambil nunggu pelampung narik. Mau ngobrol santai, putar musik, atau diem fokus mancing, bebas.',
+  },
+  {
+    icon: 'compass',
+    tag: 'Sharing',
+    title: 'Sharing Spot & Setup',
+    desc: 'Bingung pilih lure, ukuran hook, atau kedalaman float? Member lain siap share setup yang udah dicoba dan jam aktif ikan biar nggak boncos.',
+  },
+  {
+    icon: 'trophy',
+    tag: 'Event',
+    title: 'Club Room & Event Bareng',
+    desc: 'Sesekali kita bikin room bareng, adu berat tangkapan, atau tantangan santai hunting ikan Trophy dan Unique di map pilihan.',
+  },
+];
+
+const waters = [
+  {
+    id: 'lone-star',
+    name: 'Lone Star Lake',
+    region: 'Texas, USA',
+    tag: 'Start Di Sini',
+    tagTone: 'emerald',
+    minDepth: 1.2,
+    maxDepth: 2.5,
+    depthLabel: '1.2m - 2.5m',
+    setup: 'Float / Spinning Ringan',
+    lure: 'Cacing, roti, atau nano spoon',
+    species: ['Spotted Bass', 'Channel Catfish', 'White Crappie', 'Green Sunfish'],
+    tip: 'Paling enak buat awal main dan kumpulin modal tanpa biaya travel. Fokus ke Spotted Bass pakai casting ringan biar cepat naik level.',
+  },
+  {
+    id: 'emerald',
+    name: 'Emerald Lake',
+    region: 'New York, USA',
+    tag: 'Spot Farming',
+    tagTone: 'sky',
+    minDepth: 2.5,
+    maxDepth: 5.0,
+    depthLabel: '2.5m - 5.0m',
+    setup: 'Spinning & Feeder Malam',
+    lure: 'Purple narrow spoon #1/0 atau minnow',
+    species: ['Walleye', 'Chain Pickerel', 'Yellow Perch', 'Sauger'],
+    tip: 'Wajib mampir buat grinding duit di early game. Gas pas sore ke malam buat nyari Walleye, skip waktu kalau lagi sepi.',
+  },
+  {
+    id: 'rocky',
+    name: 'Rocky Lake',
+    region: 'Colorado, USA',
+    tag: 'Spot Trout',
+    tagTone: 'cyan',
+    minDepth: 1.5,
+    maxDepth: 3.5,
+    depthLabel: '1.5m - 3.5m',
+    setup: 'Spinning & Float Arus',
+    lure: 'Nano spinner emas, telur ikan, atau jangkrik',
+    species: ['Colorado Golden Trout', 'Rainbow Trout', 'Cutthroat Trout', 'Mountain Whitefish'],
+    tip: 'Ikan trout aktif banget pagi-pagi pas mendung. Pakai line tipis dan tarik santai di dekat pinggiran batu.',
+  },
+  {
+    id: 'everglades',
+    name: 'Everglades',
+    region: 'Florida, USA',
+    tag: 'Topwater Fun',
+    tagTone: 'orange',
+    minDepth: 1.0,
+    maxDepth: 3.0,
+    depthLabel: '1.0m - 3.0m',
+    setup: 'Topwater & Baitcasting',
+    lure: 'Frog popper, bass jig, atau shiner',
+    species: ['Peacock Bass', 'Largemouth Bass', 'Florida Gar', 'Tarpon'],
+    tip: 'Lempar umpan permukaan di sela teratai. Sambaran Peacock Bass di sini seru banget buat mabar bareng di voice.',
+  },
+  {
+    id: 'weeping-willow',
+    name: 'Weeping Willow',
+    region: 'United Kingdom',
+    tag: 'Main Carp',
+    tagTone: 'indigo',
+    minDepth: 2.0,
+    maxDepth: 4.5,
+    depthLabel: '2.0m - 4.5m',
+    setup: 'Bottom / Feeder Berat',
+    lure: 'Boilies buah atau ikan + groundbait',
+    species: ['Mirror Carp', 'Leather Carp', 'Common Carp', 'F1 Hybrid'],
+    tip: 'Tebar pakan dulu pakai spod rod biar carp gede pada ngumpul di satu spot. Jangan lupa bawa rod stand.',
+  },
+  {
+    id: 'amazon',
+    name: 'Amazonian Maze',
+    region: 'Brazil',
+    tag: 'Big Game',
+    tagTone: 'rose',
+    minDepth: 3.0,
+    maxDepth: 8.0,
+    depthLabel: '3.0m - 8.0m',
+    setup: 'Heavy Bottom & Lure Besar',
+    lure: 'Large meat chunk, arapaima jig, atau live bait',
+    species: ['Arapaima', 'Bull Shark', 'Electric Eel', 'Redtail Catfish'],
+    tip: 'Siapin setup heavy full drag dan perahu. Tarikan di sini bisa lama, cocok banget buat ekspedisi rame-rame.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Join Nismara Fishing Club gratis atau bayar?',
+    a: 'Gratis 100%. Kamu cuma perlu punya game Fishing Planet (free-to-play) dan join server Discord resmi Nismara.',
+  },
+  {
+    q: 'Pemula yang baru banget main boleh ikut?',
+    a: 'Boleh banget. Nggak ada syarat level minimal atau harus punya rod mahal. Malah lebih seru belajar bareng dari awal.',
+  },
+  {
+    q: 'Gimana cara masuk Club di dalam game Fishing Planet?',
+    a: 'Join dulu ke Discord Nismara, terus mampir ke channel Fishing Club. Nanti pengurus dan member di sana langsung infoin detailnya dan bantu masuk ke Club in-game.',
+  },
+  {
+    q: 'Biasanya mabar jam berapa aja?',
+    a: 'Fleksibel, tapi paling sering ramai sore sampai malam WIB atau pas weekend. Tinggal cek channel voice di Discord buat lihat siapa yang lagi online.',
+  },
+];
+
+const tagToneClasses: Record<string, string> = {
+  emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  sky: 'bg-sky-50 text-sky-700 border-sky-200',
+  cyan: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+  orange: 'bg-orange-50 text-orange-700 border-orange-200',
+  indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  rose: 'bg-rose-50 text-rose-700 border-rose-200',
+};
+
+const siteOrigin = (Astro.site ? Astro.site.origin : 'https://nismara.web.id').replace(/\/+$/, '');
+const pageUrl = `${siteOrigin}/fishingclub`;
+const fishingClubKeywords = [
+  'Nismara Fishing Club',
+  'Nismara Group',
+  'Fishing Planet Indonesia',
+  'Komunitas Fishing Planet Indonesia',
+  'Club Fishing Planet Indonesia',
+  'Mabar Fishing Planet',
+  'Spot dan Setup Fishing Planet',
+  'Komunitas Simulasi Indonesia',
+];
+
+const fishingClubJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Nismara Fishing Club - Komunitas Fishing Planet Indonesia | Nismara Group',
+      description:
+        'Divisi komunitas Fishing Planet dari Nismara Group. Mabar chill di voice, sharing spot dan setup, sampai hunting Trophy bareng. Gratis dan terbuka untuk pemula.',
+      inLanguage: 'id-ID',
+      isPartOf: { '@id': `${siteOrigin}/#website` },
+      about: { '@id': `${pageUrl}#club` },
+      primaryImageOfPage: `${siteOrigin}/images/fishing-club-hero.jpg`,
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${pageUrl}#club`,
+      name: 'Nismara Fishing Club',
+      url: pageUrl,
+      description:
+        'Divisi komunitas game Fishing Planet di bawah naungan Nismara Group untuk mabar santai di voice, berbagi spot dan setup, serta event club room bareng.',
+      parentOrganization: { '@id': `${siteOrigin}/#organization` },
+      sameAs: ['https://link.nismara.web.id/discord'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: siteOrigin },
+        { '@type': 'ListItem', position: 2, name: 'Nismara Fishing Club', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title="Nismara Fishing Club - Komunitas Fishing Planet Indonesia | Nismara Group"
+  description="Divisi komunitas Fishing Planet dari Nismara Group. Mabar chill di voice, sharing spot dan setup, sampai hunting Trophy bareng. Gratis dan terbuka untuk pemula."
+  image="/images/fishing-club-hero.jpg"
+  keywords={fishingClubKeywords}
+  jsonLd={fishingClubJsonLd}
+  hideFooter={true}
+  noPaddingTop={true}
+  navTheme="fishingclub"
+>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    .nfc-coastal {
+      --nfc-navy: #0c2340;
+      --nfc-slate: #475569;
+      --nfc-blue: #0284c7;
+      --nfc-sky: #0ea5e9;
+      --nfc-coral: #f97316;
+      background-color: #f8fafc;
+      color: #0c2340;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .nfc-mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    /* Animated subtle coastal waves */
+    @keyframes nfc-wave-shift-1 {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-32px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes nfc-wave-shift-2 {
+      0% { transform: translateX(-24px); }
+      50% { transform: translateX(12px); }
+      100% { transform: translateX(-24px); }
+    }
+
+    .nfc-wave-1 {
+      animation: nfc-wave-shift-1 11s ease-in-out infinite;
+    }
+
+    .nfc-wave-2 {
+      animation: nfc-wave-shift-2 8s ease-in-out infinite;
+    }
+
+    /* Subtle floating tag */
+    @keyframes nfc-float-soft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .nfc-float {
+      animation: nfc-float-soft 4.5s ease-in-out infinite;
+    }
+
+    /* 3D hover tilt cards */
+    [data-tilt-card] {
+      transform-style: preserve-3d;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, border-color 220ms ease;
+      will-change: transform;
+    }
+
+    [data-tilt-card].is-tilting {
+      transition: transform 80ms linear, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    /* Spot finder tabs */
+    .nfc-spot-tab {
+      transition: background-color 200ms ease, border-color 200ms ease, transform 180ms ease, box-shadow 200ms ease;
+    }
+
+    .nfc-spot-tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .nfc-spot-tab[aria-selected="true"] {
+      background-color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 8px 24px -10px rgba(2, 132, 199, 0.28);
+    }
+
+    .nfc-spot-tab:focus-visible {
+      outline: 2px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    .nfc-spot-panel {
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    /* FAQ accordion */
+    .nfc-faq-item[open] .nfc-faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .nfc-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nfc-wave-1,
+      .nfc-wave-2,
+      .nfc-float {
+        animation: none !important;
+      }
+      [data-tilt-card],
+      .nfc-spot-tab,
+      .nfc-spot-panel {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <main class="nfc-coastal min-h-screen overflow-x-clip">
+    <!-- 1. HERO (Clean Coastal Bright Split + Subtle Animated Waves) -->
+    <section
+      class="relative pt-32 pb-28 sm:pt-36 sm:pb-36 px-6 overflow-hidden"
+      style="background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 58%, #f8fafc 100%);"
+    >
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center relative z-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200 shadow-sm text-xs font-semibold text-sky-700">
+            <Waves className="w-3.5 h-3.5" />
+            <span>Fishing Planet &bull; Nismara Group</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#0c2340]">
+            Nismara <br class="hidden sm:block" />
+            <span class="text-[#0284c7]">Fishing Club</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl">
+            Mabar chill di voice, sharing spot dan setup, sampai hunting Trophy bareng. Cocok buat kamu yang baru mulai di Fishing Planet maupun yang udah sering turun ke map besar.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a
+              href="https://link.nismara.web.id/discord"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-sm shadow-lg shadow-orange-500/20 transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f97316]"
+            >
+              Join Discord Nismara
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="#spots"
+              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-sky-50 border border-sky-200 text-[#0c2340] font-semibold text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284c7]"
+            >
+              Cek Spot &amp; Setup
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Realistic Photo Frame -->
+        <div class="lg:col-span-6 relative reveal delay-100">
+          <div class="relative rounded-[2rem] overflow-hidden border-4 border-white shadow-2xl shadow-sky-900/10 bg-sky-100 aspect-[16/10]">
+            <img
+              src="/images/fishing-club-hero.jpg"
+              alt="Dermaga kayu di danau pegunungan jernih berwarna biru kehijauan saat pagi cerah"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+
+          <!-- Clean floating chip -->
+          <div class="nfc-float hidden sm:flex items-center gap-3 absolute -bottom-5 left-6 bg-white border border-sky-100 rounded-2xl px-4 py-3 shadow-lg shadow-sky-900/10">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-[#0284c7] flex items-center justify-center shrink-0">
+              <Fish className="w-5 h-5" />
+            </div>
+            <div>
+              <p class="text-xs font-bold text-[#0c2340]">Open for All Levels</p>
+              <p class="text-[11px] text-[#64748b]">Pemula &amp; veteran welcome</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Animated Coastal Waves Divider -->
+      <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none overflow-hidden" aria-hidden="true">
+        <svg
+          class="w-[112%] -ml-[6%] h-14 sm:h-20 nfc-wave-1"
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,56 C240,104 480,12 720,56 C960,100 1200,18 1440,58 L1440,120 L0,120 Z"
+            fill="rgba(14, 165, 233, 0.14)"
+          />
+        </svg>
+        <svg
+          class="w-[112%] -ml-[6%] h-12 sm:h-16 -mt-10 sm:-mt-14 nfc-wave-2"
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,72 C320,24 640,108 960,64 C1180,34 1340,76 1440,66 L1440,120 L0,120 Z"
+            fill="#ffffff"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. APA YANG KITA LAKUIN DI CLUB (3D Hover Tilt Cards) -->
+    <section id="aktivitas" class="py-20 sm:py-28 px-6 bg-white">
+      <div class="max-w-7xl mx-auto space-y-12">
+        <div class="max-w-2xl space-y-3 reveal">
+          <p class="nfc-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0284c7]">
+            Aktivitas Club
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0c2340]">
+            Ngapain aja di Nismara Fishing Club?
+          </h2>
+          <p class="text-base text-[#475569] leading-relaxed">
+            Santai aja, nggak ada target wajib atau absen ketat. Yang penting seru bareng dan saling bantu.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {activities.map((item, idx) => (
+            <article
+              data-tilt-card
+              class={`rounded-3xl border border-slate-200 bg-[#f8fafc] hover:bg-white hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10 p-7 flex flex-col gap-5 reveal delay-${idx * 100}`}
+            >
+              <div class="flex items-center justify-between gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0284c7] flex items-center justify-center shrink-0">
+                  {item.icon === 'voice' && <Headphones className="w-6 h-6" />}
+                  {item.icon === 'compass' && <Compass className="w-6 h-6" />}
+                  {item.icon === 'trophy' && <Trophy className="w-6 h-6" />}
+                </div>
+                <span class="nfc-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-white border border-slate-200 rounded-full px-3 py-1">
+                  {item.tag}
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-[#0c2340]">
+                  {item.title}
+                </h3>
+                <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COCOK BUAT PEMULA & VETERAN -->
+    <section id="untuk-siapa" class="py-20 sm:py-28 px-6 bg-[#f0f9ff] border-y border-sky-100">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Left Gear Photo -->
+        <div class="lg:col-span-5 reveal">
+          <div class="rounded-[2rem] overflow-hidden border-4 border-white shadow-xl shadow-sky-900/10 aspect-[4/3] bg-sky-100">
+            <img
+              src="/images/fishing-club-gear.jpg"
+              alt="Joran spinning dan reel modern di atas dermaga kayu dengan latar air danau yang cerah"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Right 2 Cards -->
+        <div class="lg:col-span-7 space-y-6 reveal delay-100">
+          <div class="space-y-2">
+            <p class="nfc-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#ea580c]">
+              Semua Boleh Gabung
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0c2340]">
+              Nggak wajib gear mahal
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div
+              data-tilt-card
+              class="rounded-3xl bg-white border border-sky-200/80 p-6 space-y-4 shadow-sm hover:shadow-lg hover:shadow-sky-900/10"
+            >
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1">
+                <Anchor className="w-3.5 h-3.5" />
+                Baru Main
+              </div>
+              <h3 class="text-lg font-bold text-[#0c2340]">
+                Pemula &amp; Early Game
+              </h3>
+              <p class="text-sm text-[#475569] leading-relaxed">
+                Masih pakai setup gratisan di Lone Star Lake? Santai aja, di sini banyak yang siap bantu rekomendasi upgrade gear dan spot grinding pertama.
+              </p>
+              <ul class="space-y-2 text-xs font-medium text-[#334155] pt-1">
+                <li class="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Gak ada syarat level minimal</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Bisa tanya setup langsung di voice</span>
+                </li>
+              </ul>
+            </div>
+
+            <div
+              data-tilt-card
+              class="rounded-3xl bg-[#0c2340] border border-[#0c2340] p-6 space-y-4 text-white shadow-sm hover:shadow-xl hover:shadow-sky-900/20"
+            >
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-sky-200 bg-white/10 border border-white/15 rounded-full px-3 py-1">
+                <Trophy className="w-3.5 h-3.5 text-orange-400" />
+                Udah Berpengalaman
+              </div>
+              <h3 class="text-lg font-bold text-white">
+                Player Lama &amp; Veteran
+              </h3>
+              <p class="text-sm text-sky-100/85 leading-relaxed">
+                Bosen solo terus pas grinding di Emerald, main carp di Weeping Willow, atau berburu Unique di Amazon? Cari party bareng di sini.
+              </p>
+              <ul class="space-y-2 text-xs font-medium text-sky-100 pt-1">
+                <li class="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                  <span>Barengan hunting Trophy &amp; Unique</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                  <span>Tukar racikan bait &amp; groundbait</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE SPOT & SETUP FINDER -->
+    <section id="spots" class="py-20 sm:py-28 px-6 bg-white">
+      <div class="max-w-7xl mx-auto space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+          <div class="max-w-2xl space-y-3">
+            <p class="nfc-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0284c7]">
+              Spot &amp; Setup Finder
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0c2340]">
+              Cek rekomendasi map Fishing Planet
+            </h2>
+            <p class="text-base text-[#475569] leading-relaxed">
+              Pilih map di bawah buat lihat target fish, setup/lure yang sering dipakai, kisaran kedalaman, dan tips singkat.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal delay-100">
+          <!-- Selector list -->
+          <div
+            role="tablist"
+            aria-label="Pilih map Fishing Planet"
+            class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"
+          >
+            {waters.map((w, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-spot-tab={w.id}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls="spot-detail-card"
+                class="nfc-spot-tab min-h-[60px] w-full text-left rounded-2xl border border-slate-200 bg-[#f8fafc] px-4 py-3 flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <div class="min-w-0">
+                  <p class="font-bold text-sm sm:text-base text-[#0c2340] truncate">
+                    {w.name}
+                  </p>
+                  <p class="text-xs text-[#64748b] truncate flex items-center gap-1 mt-0.5">
+                    <MapPin className="w-3 h-3 shrink-0" />
+                    {w.region}
+                  </p>
+                </div>
+                <span
+                  class={`text-[11px] font-semibold px-2.5 py-1 rounded-full border shrink-0 ${tagToneClasses[w.tagTone]}`}
+                >
+                  {w.tag}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <!-- Detail Card -->
+          <div
+            id="spot-detail-card"
+            role="tabpanel"
+            aria-live="polite"
+            class="lg:col-span-8 rounded-[2rem] border border-sky-200 bg-[#f0f9ff] p-6 sm:p-8 lg:p-10 shadow-sm"
+          >
+            <div id="spot-panel-inner" class="nfc-spot-panel space-y-6">
+              <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-sky-200/80">
+                <div class="space-y-1">
+                  <h3 id="spot-name" class="text-2xl sm:text-3xl font-extrabold text-[#0c2340]">
+                    {waters[0].name}
+                  </h3>
+                  <p id="spot-region" class="text-sm font-medium text-[#475569] flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-[#0284c7]" />
+                    <span>{waters[0].region}</span>
+                  </p>
+                </div>
+                <span
+                  id="spot-tag"
+                  class={`text-xs font-bold px-3.5 py-1.5 rounded-full border ${tagToneClasses[waters[0].tagTone]}`}
+                >
+                  {waters[0].tag}
+                </span>
+              </div>
+
+              <!-- Depth range gauge -->
+              <div class="rounded-2xl bg-white border border-sky-100 p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-[#475569]">Kisaran Kedalaman</span>
+                  <span id="spot-depth-label" class="nfc-mono font-bold text-[#0284c7]">
+                    {waters[0].depthLabel}
+                  </span>
+                </div>
+                <div class="relative h-3 rounded-full bg-sky-100 overflow-hidden">
+                  <div
+                    id="spot-depth-bar"
+                    class="absolute top-0 bottom-0 rounded-full transition-all duration-500 ease-out"
+                    style="left: 12%; width: 13%; background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);"
+                  ></div>
+                </div>
+                <div class="flex justify-between nfc-mono text-[10px] text-[#64748b]">
+                  <span>0m</span>
+                  <span>2.5m</span>
+                  <span>5m</span>
+                  <span>7.5m</span>
+                  <span>10m</span>
+                </div>
+              </div>
+
+              <!-- Setup & Lure -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-white border border-sky-100 p-4 space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
+                    Setup / Style
+                  </p>
+                  <p id="spot-setup" class="text-sm sm:text-base font-bold text-[#0c2340]">
+                    {waters[0].setup}
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-white border border-sky-100 p-4 space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
+                    Lure / Bait Andalan
+                  </p>
+                  <p id="spot-lure" class="text-sm sm:text-base font-bold text-[#0c2340]">
+                    {waters[0].lure}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Target Fish -->
+              <div class="space-y-2.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
+                  Target Fish
+                </p>
+                <div id="spot-species" class="flex flex-wrap gap-2">
+                  {waters[0].species.map((sp) => (
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-sky-200 text-[#0c2340]">
+                      <Fish className="w-3.5 h-3.5 text-[#0284c7]" />
+                      {sp}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Tips -->
+              <div class="rounded-2xl bg-orange-50 border border-orange-200 p-4 sm:p-5 space-y-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
+                  Tips Singkat
+                </p>
+                <p id="spot-tip" class="text-sm text-[#0c2340] leading-relaxed">
+                  {waters[0].tip}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MINI FAQ -->
+    <section id="faq" class="py-20 sm:py-28 px-6 bg-[#f8fafc] border-t border-slate-200/80">
+      <div class="max-w-3xl mx-auto space-y-10">
+        <div class="text-center space-y-3 reveal">
+          <p class="nfc-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0284c7]">
+            FAQ
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0c2340]">
+            Pertanyaan yang sering ditanyain
+          </h2>
+        </div>
+
+        <div class="space-y-3 reveal delay-100">
+          {faqs.map((item) => (
+            <details class="nfc-faq-item rounded-2xl bg-white border border-slate-200 hover:border-sky-300 transition-colors overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer font-bold text-sm sm:text-base text-[#0c2340] list-none focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0284c7]">
+                <span>{item.q}</span>
+                <ChevronDown className="nfc-faq-chevron w-5 h-5 text-[#0284c7] shrink-0 transition-transform duration-200" />
+              </summary>
+              <div class="px-5 sm:px-6 pb-5 pt-0 text-sm sm:text-base text-[#475569] leading-relaxed border-t border-slate-100 pt-3.5">
+                {item.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL CTA -->
+    <section class="py-16 sm:py-24 px-6 bg-white">
+      <div class="max-w-5xl mx-auto reveal">
+        <div
+          class="rounded-[2.25rem] p-8 sm:p-12 lg:p-16 text-center space-y-6 text-white shadow-xl shadow-sky-900/15"
+          style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 55%, #0c2340 100%);"
+        >
+          <div class="inline-flex items-center gap-2 text-xs font-semibold bg-white/15 border border-white/25 rounded-full px-3.5 py-1.5">
+            <Clock className="w-3.5 h-3.5" />
+            <span>Mabar paling ramai sore - malam WIB</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Udah siap lempar umpan bareng?
+          </h2>
+          <p class="text-sm sm:text-base text-sky-100 max-w-xl mx-auto leading-relaxed">
+            Langsung join Discord Nismara dan mampir ke channel Fishing Club. Nanti tim di sana langsung bantu infoin cara gabung Club di dalam game.
+          </p>
+          <div class="pt-2">
+            <a
+              href="https://link.nismara.web.id/discord"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#f97316] hover:bg-[#fb923c] text-white font-bold text-sm shadow-lg transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Join Discord Nismara
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLEAN COASTAL CLUB FOOTER -->
+    <footer class="bg-[#e0f2fe] border-t border-sky-200 text-[#0c2340] py-12 px-6">
+      <div class="max-w-7xl mx-auto flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p class="text-xl font-extrabold tracking-tight text-[#0c2340]">
+              Nismara <span class="text-[#0284c7]">Fishing Club</span>
+            </p>
+            <p class="text-xs font-medium text-[#475569] mt-1">
+              Fishing Planet Community &bull; Nismara Group
+            </p>
+          </div>
+
+          <nav aria-label="Navigasi footer Nismara Fishing Club" class="flex flex-wrap gap-6 text-sm font-semibold text-[#0c2340]">
+            <a href="/" class="hover:text-[#0284c7] transition-colors">Home</a>
+            <a href="/about-us" class="hover:text-[#0284c7] transition-colors">About Us</a>
+            <a href="/articles" class="hover:text-[#0284c7] transition-colors">Articles</a>
+            <a href="https://link.nismara.web.id/discord" target="_blank" rel="noopener noreferrer" class="hover:text-[#ea580c] transition-colors">Discord</a>
+          </nav>
+        </div>
+
+        <div class="border-t border-sky-300/70 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#475569]">
+          <p>&copy; {new Date().getFullYear()} Nismara Group. All rights reserved.</p>
+          <p class="font-medium text-[#0c2340]">See you at the dock.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script define:vars={{ waters, tagToneClasses }}>
+    // 1. Interactive Spot & Setup Finder
+    (function initSpotFinder() {
+      const tabs = Array.from(document.querySelectorAll('[data-spot-tab]'));
+      const inner = document.getElementById('spot-panel-inner');
+      const nameEl = document.getElementById('spot-name');
+      const regionEl = document.getElementById('spot-region');
+      const tagEl = document.getElementById('spot-tag');
+      const depthLabelEl = document.getElementById('spot-depth-label');
+      const depthBarEl = document.getElementById('spot-depth-bar');
+      const setupEl = document.getElementById('spot-setup');
+      const lureEl = document.getElementById('spot-lure');
+      const speciesEl = document.getElementById('spot-species');
+      const tipEl = document.getElementById('spot-tip');
+
+      if (!tabs.length || !inner) return;
+
+      const selectSpot = (spotId) => {
+        const spot = waters.find((w) => w.id === spotId);
+        if (!spot) return;
+
+        tabs.forEach((btn) => {
+          btn.setAttribute(
+            'aria-selected',
+            btn.getAttribute('data-spot-tab') === spotId ? 'true' : 'false'
+          );
+        });
+
+        inner.style.opacity = '0.35';
+        inner.style.transform = 'translateY(6px)';
+
+        window.setTimeout(() => {
+          if (nameEl) nameEl.textContent = spot.name;
+          if (regionEl) {
+            const span = regionEl.querySelector('span');
+            if (span) span.textContent = spot.region;
+            else regionEl.textContent = spot.region;
+          }
+          if (tagEl) {
+            tagEl.textContent = spot.tag;
+            tagEl.className = `text-xs font-bold px-3.5 py-1.5 rounded-full border ${tagToneClasses[spot.tagTone] || ''}`;
+          }
+          if (depthLabelEl) depthLabelEl.textContent = spot.depthLabel;
+          if (depthBarEl) {
+            const leftPct = Math.max(0, Math.min(90, (spot.minDepth / 10) * 100));
+            const widthPct = Math.max(8, Math.min(100 - leftPct, ((spot.maxDepth - spot.minDepth) / 10) * 100));
+            depthBarEl.style.left = `${leftPct}%`;
+            depthBarEl.style.width = `${widthPct}%`;
+          }
+          if (setupEl) setupEl.textContent = spot.setup;
+          if (lureEl) lureEl.textContent = spot.lure;
+          if (tipEl) tipEl.textContent = spot.tip;
+
+          if (speciesEl) {
+            speciesEl.replaceChildren(
+              ...spot.species.map((sp) => {
+                const chip = document.createElement('span');
+                chip.className =
+                  'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-sky-200 text-[#0c2340]';
+                const dot = document.createElement('span');
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-[#0284c7] shrink-0';
+                const text = document.createElement('span');
+                text.textContent = sp;
+                chip.appendChild(dot);
+                chip.appendChild(text);
+                return chip;
+              })
+            );
+          }
+
+          inner.style.opacity = '1';
+          inner.style.transform = 'translateY(0)';
+        }, 120);
+      };
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-spot-tab');
+          if (id) selectSpot(id);
+        });
+
+        btn.addEventListener('keydown', (e) => {
+          let nextIdx = -1;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            tabs[nextIdx].focus();
+            const id = tabs[nextIdx].getAttribute('data-spot-tab');
+            if (id) selectSpot(id);
+          }
+        });
+      });
+    })();
+
+    // 2. Smooth 3D hover tilt on cards (desktop pointer & non-reduced-motion only)
+    (function initCardTilt() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (reduced || !finePointer) return;
+
+      const cards = document.querySelectorAll('[data-tilt-card]');
+      cards.forEach((card) => {
+        card.addEventListener('pointerenter', () => {
+          card.classList.add('is-tilting');
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = (x * 7).toFixed(2);
+          const rotateX = (-y * 7).toFixed(2);
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('pointerleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
+        });
+      });
+    })();
+  </script>
+</Layout>

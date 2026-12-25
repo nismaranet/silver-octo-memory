@@ -1,76 +1,31 @@
 import type { APIRoute } from 'astro';
+import {
+  LOGISTICS_API_BASE,
+  fetchPublicStaffRoster,
+  type TeamMember,
+} from '../utils/organizationRoster';
 
 export const prerender = false;
 
-interface StaffEntry {
-  name: string;
-  role: string;
-  division?: string | null;
-}
-
-const DEFAULT_DIRECTORS: StaffEntry[] = [
-  { name: 'MzIchan', role: 'President Director of Nismara', division: 'Nismara Group' },
-  { name: 'Sury0', role: 'Chief Executive Officer of Nismara World', division: 'Nismara World' },
-  { name: 'Lemper', role: 'Chief Technology Officer of Nismara', division: 'Nismara Group' },
-  { name: 'Upie', role: 'Chief Operating Officer of Nismara', division: 'Nismara Group' },
-];
-
-const DEFAULT_STAFF: StaffEntry[] = [
-  { name: 'Frankenstein', role: 'General Manager Nismara Transport', division: 'Nismara Transport' },
-  { name: 'Ridho Hafiz', role: 'Deputy General Manager Nismara Transport', division: 'Nismara Transport' },
-  { name: 'Pappoy', role: 'General Manager Racing', division: 'Nismara Racing' },
-  { name: 'LegenSegerr', role: 'Head of Storing Division Nismara Transport', division: 'Nismara Transport' },
-  { name: 'Amato Masaki', role: 'Staff of Transport', division: 'Nismara Transport' },
-  { name: 'Rains', role: 'Staff of Manager Transport', division: 'Nismara Transport' },
-  { name: 'Misro', role: 'Staff of Nismara Transport', division: 'Nismara Transport' },
-  { name: 'Ciminyaw', role: 'Staff of Nismara Transport', division: 'Nismara Transport' },
-  { name: 'Codename Zero', role: 'Staff of Nismara Transport', division: 'Nismara Transport' },
-  { name: 'Fachrezaa', role: 'Staff of Nismara Transport', division: 'Nismara Transport' },
-];
-
 const LLMS_HEADERS = {
   'Content-Type': 'text/plain; charset=utf-8',
-  'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
-  'CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+  'Cache-Control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=300',
+  'CDN-Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
   'Access-Control-Allow-Origin': '*',
   'X-Robots-Tag': 'index, follow',
 } as const;
 
-function formatMember(member: StaffEntry): string {
+function formatMember(member: TeamMember): string {
   const divisionSuffix = member.division ? ` (${member.division})` : '';
   return `- **${member.name}**: ${member.role}${divisionSuffix}`;
 }
 
 export const GET: APIRoute = async ({ site }) => {
   const siteUrl = (site ? site.origin : 'https://nismara.web.id').replace(/\/+$/, '');
-  const apiBase = (
-    import.meta.env.PUBLIC_LOGISTICS_API_URL || 'https://transport.nismara.web.id'
-  ).replace(/\/+$/, '');
+  const apiBase = LOGISTICS_API_BASE;
 
-  let directors: StaffEntry[] = DEFAULT_DIRECTORS;
-  let staff: StaffEntry[] = DEFAULT_STAFF;
-  let updatedAt: string | null = null;
-
-  try {
-    const res = await fetch(`${apiBase}/api/public/staff`, {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(4000),
-    });
-    if (res.ok) {
-      const payload = await res.json();
-      if (Array.isArray(payload?.directors) && payload.directors.length > 0) {
-        directors = payload.directors;
-      }
-      if (Array.isArray(payload?.staff) && payload.staff.length > 0) {
-        staff = payload.staff;
-      }
-      if (typeof payload?.updatedAt === 'string' && payload.updatedAt.trim()) {
-        updatedAt = payload.updatedAt;
-      }
-    }
-  } catch {
-    // Fallback to default roster if upstream API is temporarily unreachable
-  }
+  const roster = await fetchPublicStaffRoster();
+  const { directors, staff, updatedAt } = roster;
 
   const updatedNote = updatedAt ? `\nLast updated: ${updatedAt}` : '';
 
@@ -94,6 +49,7 @@ Nismara Group adalah grup perusahaan virtual Indonesia yang berdedikasi pada per
   - **Rice Kencur** (Minecraft): ${siteUrl}/rice-kencur
   - **BLCK** (GTA V / Action): ${siteUrl}/blck
   - **Nismara Farm** (Farming Simulator): ${siteUrl}/farm
+  - **Nismara Fishing Club** (Fishing Planet): ${siteUrl}/fishingclub (komunitas Fishing Planet Indonesia, free-to-play; mabar santai di voice channel Discord, sharing spot, lure/hook/float setup, serta club room & event hunting ikan Trophy dan Unique; 100% gratis dan terbuka untuk pemula tanpa syarat level minimal. Cara bergabung: masuk Discord resmi https://link.nismara.web.id/discord lalu mampir ke channel Fishing Club untuk detail masuk Club in-game.)
 
 ## Public Pages / Halaman Publik (Terindeks)
 
@@ -105,6 +61,7 @@ Nismara Group adalah grup perusahaan virtual Indonesia yang berdedikasi pada per
 - [Rice Kencur](${siteUrl}/rice-kencur): Subdivisi komunitas Minecraft Nismara World.
 - [BLCK](${siteUrl}/blck): Subdivisi komunitas GTA V & aksi Nismara World.
 - [Nismara Farm](${siteUrl}/farm): Subdivisi komunitas Farming Simulator Nismara World.
+- [Nismara Fishing Club](${siteUrl}/fishingclub): Divisi komunitas Fishing Planet Nismara Group (lengkap dengan Spot & Setup Finder interaktif, daftar aktivitas mabar & club room, serta FAQ cara bergabung).
 - [FAQ](${siteUrl}/faq): Pertanyaan yang sering diajukan seputar Nismara Group dan cara bergabung.
 - [Contact / Kontak](${siteUrl}/contact): Informasi kontak resmi Nismara Group.
 - [Terms of Service](${siteUrl}/terms), [Privacy Policy](${siteUrl}/privacy), [Cookie Policy](${siteUrl}/cookies): Ketentuan layanan, privasi, dan kebijakan cookie.
@@ -164,6 +121,9 @@ ${staff.map(formatMember).join('\n')}
 
   return new Response(body, {
     status: 200,
-    headers: LLMS_HEADERS,
+    headers: {
+      ...LLMS_HEADERS,
+      'X-Staff-Source': roster.source,
+    },
   });
 };
