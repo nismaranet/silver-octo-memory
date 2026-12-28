@@ -1,8 +1,31 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const siteOrigin = (Astro.site ? Astro.site.origin : 'https://nismara.web.id').replace(/\/+$/, '');
+const radioJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BroadcastService',
+      name: 'Nismara Radio',
+      description:
+        'Stasiun radio komunitas resmi Nismara Group yang mengudara 24/7 dan dapat didengarkan langsung di Euro Truck Simulator 2 maupun American Truck Simulator.',
+      url: `${siteOrigin}/radio`,
+      inLanguage: 'id-ID',
+      broadcaster: { '@id': `${siteOrigin}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: siteOrigin },
+        { '@type': 'ListItem', position: 2, name: 'Nismara Radio', item: `${siteOrigin}/radio` },
+      ],
+    },
+  ],
+};
 ---
 
-<Layout title="Nismara Radio - Live Broadcast Nismara Group" description="Dengarkan siaran langsung Nismara Radio. Aktif 24/7. Kamu juga bisa dengarkan langsung di game Euro Truck Simulator 2 & American Truck Simulator." noPaddingTop={true} animeFooter={true}>
+<Layout title="Nismara Radio - Live Broadcast Nismara Group" description="Dengarkan siaran langsung Nismara Radio. Aktif 24/7. Kamu juga bisa dengarkan langsung di game Euro Truck Simulator 2 & American Truck Simulator." jsonLd={radioJsonLd} noPaddingTop={true} animeFooter={true}>
   <section class="relative min-h-screen flex flex-col justify-start overflow-hidden bg-gray-50 dark:bg-[#0a0f1a] pt-32 lg:pt-40 pb-20 transition-colors duration-500">
     <!-- Animated Background -->
     <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">

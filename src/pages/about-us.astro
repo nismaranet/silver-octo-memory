@@ -35,7 +35,7 @@ const divisions = [
     name: 'Nismara Airlines',
     category: 'Aviation Division',
     description: 'Menjelajah langit tak berbatas. Membawa kargo dan penumpang mengarungi rute udara dengan armada pesawat komersial virtual modern.',
-    url: '#',
+    url: '/airlines',
     image: '/images/nismara-airlines.webp'
   },
   {
@@ -49,15 +49,39 @@ const divisions = [
     name: 'Nismara World',
     category: 'Gaming Ecosystem',
     description: 'Kumpulan sub-divisi untuk permainan dunia terbuka dan simulasi spesifik. Terdiri dari Rice Kencur (Minecraft), BLCK (GTA V & Action), Nismara Farm (Farming Simulator), dan Nismara Fishing Club (Fishing Planet).',
-    url: '#',
+    url: '/fishingclub',
     image: '/images/farming-simulator.webp'
   }
 ];
+
+const siteOrigin = (Astro.site ? Astro.site.origin : 'https://nismara.web.id').replace(/\/+$/, '');
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      name: 'About Us | Nismara Group',
+      description:
+        'Sejarah, visi, misi, dan struktur pengurus aktif Nismara Group sebagai ekosistem komunitas simulasi virtual di Indonesia.',
+      url: `${siteOrigin}/about-us`,
+      inLanguage: 'id-ID',
+      mainEntity: { '@id': `${siteOrigin}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: siteOrigin },
+        { '@type': 'ListItem', position: 2, name: 'About Us', item: `${siteOrigin}/about-us` },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout 
-  title="About Us - Nismara Group"
+  title="About Us | Nismara Group"
   description="Pelajari lebih lanjut tentang sejarah, visi, dan misi Nismara Group sebagai ekosistem virtual company dan komunitas simulasi terkemuka di Indonesia."
+  jsonLd={aboutJsonLd}
   animeFooter={true}
 >
   <main class="bg-white dark:bg-[#050505] transition-colors min-h-screen pt-32">
@@ -80,7 +104,7 @@ const divisions = [
       <div class="max-w-4xl mx-auto reveal">
         <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400 mb-12">The Manifesto</p>
         <h2 class="text-3xl md:text-5xl lg:text-6xl font-light text-gray-900 dark:text-white leading-[1.2] tracking-tight mb-16">
-          Nismara Group adalah sebuah ekosistem komunitas multiplatform yang berbasis di Indonesia. Berawal dari dunia simulasi transportasi, <span class="font-medium text-black dark:text-white">Nismara Group</span> kini telah bertransformasi dan tumbuh menjadi organinasi/perusahaan induk yang menaungi berbagai platform.
+          Nismara Group adalah sebuah ekosistem komunitas multiplatform yang berbasis di Indonesia. Berawal dari dunia simulasi transportasi, <span class="font-medium text-black dark:text-white">Nismara Group</span> kini telah bertransformasi dan tumbuh menjadi organisasi/perusahaan induk yang menaungi berbagai platform.
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-lg text-gray-600 dark:text-gray-400 font-light leading-relaxed">
           <p>
@@ -211,7 +235,12 @@ anggota dapat mengeksplorasi minat mereka dalam lingkungan yang suportif, realis
                 {div.description}
               </p>
               {div.url !== '#' && (
-                <a href={div.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-4 text-sm font-bold tracking-widest uppercase text-gray-900 dark:text-white group-hover:text-primary-600 w-fit">
+                <a
+                  href={div.url}
+                  target={div.url.startsWith('http') ? '_blank' : undefined}
+                  rel={div.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="inline-flex items-center gap-4 text-sm font-bold tracking-widest uppercase text-gray-900 dark:text-white group-hover:text-primary-600 w-fit"
+                >
                   <span class="border-b border-gray-900 dark:border-white pb-1 group-hover:border-primary-600 transition-colors">Kunjungi Portal</span>
                   <svg class="w-4 h-4 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </a>

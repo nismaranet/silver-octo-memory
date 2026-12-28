@@ -8,8 +8,32 @@ export function urlFor(source: any) {
   return builder.image(source).auto('format');
 }
 
+export function portableTextToPlainText(blocks: unknown, maxLen?: number): string {
+  let text = "";
+
+  if (typeof blocks === "string") {
+    text = blocks;
+  } else if (Array.isArray(blocks)) {
+    text = blocks
+      .filter((block: any) => block?._type === "block" && Array.isArray(block.children))
+      .map((block: any) =>
+        block.children.map((child: any) => String(child?.text || "")).join("")
+      )
+      .filter(Boolean)
+      .join(" ");
+  }
+
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  if (typeof maxLen === "number" && maxLen > 3 && clean.length > maxLen) {
+    return `${clean.slice(0, maxLen - 3).trimEnd()}...`;
+  }
+  return clean;
+}
+
 export const ARTICLES_QUERY = defineQuery(`*[_type == "article" && defined(slug.current)] | order(publishedAt desc) {
   _id,
+  _updatedAt,
   title,
   slug,
   publishedAt,
@@ -26,6 +50,7 @@ export const ARTICLES_QUERY = defineQuery(`*[_type == "article" && defined(slug.
 }`);
 
 export const ARTICLE_BY_SLUG_QUERY = defineQuery(`*[_type == "article" && slug.current == $slug][0] {
+  _updatedAt,
   title,
   mainImage,
   publishedAt,

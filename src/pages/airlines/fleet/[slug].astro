@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { getFleet, getFleetAircraft, urlFor } from '../../../utils/sanity';
+import { getFleet, getFleetAircraft, portableTextToPlainText, urlFor } from '../../../utils/sanity';
 import { PortableText } from 'astro-portabletext';
 
 export async function getStaticPaths() {
@@ -17,18 +17,42 @@ if (!aircraft) {
   return Astro.redirect('/404');
 }
 
+const plainDescription = portableTextToPlainText(aircraft.description, 160);
 const fleetDescription =
-  aircraft.description ||
+  plainDescription ||
   `Spesifikasi dan informasi armada pesawat ${aircraft.name}${aircraft.manufacturer ? ` buatan ${aircraft.manufacturer}` : ''} di divisi Nismara Airlines.`;
 const fleetOgImage = aircraft.mainImage
   ? urlFor(aircraft.mainImage).width(1200).height(630).url()
   : '/images/nismara-airlines.webp';
+const siteOrigin = (Astro.site ? Astro.site.origin : 'https://nismara.web.id').replace(/\/+$/, '');
+const aircraftUrl = `${siteOrigin}/airlines/fleet/${slug}`;
+const fleetJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: `${aircraft.name} | Armada Nismara Airlines`,
+      description: fleetDescription,
+      url: aircraftUrl,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: siteOrigin },
+        { '@type': 'ListItem', position: 2, name: 'Nismara Airlines', item: `${siteOrigin}/airlines` },
+        { '@type': 'ListItem', position: 3, name: aircraft.name, item: aircraftUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout
   title={`${aircraft.name} | Armada Nismara Airlines`}
   description={fleetDescription}
   image={fleetOgImage}
+  jsonLd={fleetJsonLd}
   hideFooter={true}
   noPaddingTop={true}
   navTheme="airlines"

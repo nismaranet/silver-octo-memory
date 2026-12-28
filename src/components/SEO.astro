@@ -62,14 +62,50 @@ const baseGraph: Record<string, unknown> = {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
       name: "Nismara Group",
+      description:
+        "Grup perusahaan virtual dan komunitas simulasi Indonesia yang menaungi Nismara Transport, Nismara Airlines, Nismara Racing, dan Nismara World.",
       url: SITE_ORIGIN,
       logo: logoUrl,
+      foundingDate: "2025-08",
+      email: "support@nismara.web.id",
       sameAs: [
         "https://transport.nismara.web.id",
         "https://racing.nismara.web.id",
+        "https://career.nismara.web.id",
+        "https://hub.truckyapp.com/vtc/nismara-logistic",
+        "https://truckersmp.com/vtc/82362",
+        "https://trucksbook.eu/company/212618",
         "https://link.nismara.web.id/discord",
         "https://link.nismara.web.id/instagram",
         "https://link.nismara.web.id/youtube",
+      ],
+      subOrganization: [
+        {
+          "@type": "Organization",
+          name: "Nismara Transport",
+          url: "https://transport.nismara.web.id",
+          description:
+            "Virtual Trucking Company (VTC) Indonesia untuk Euro Truck Simulator 2 dan American Truck Simulator.",
+        },
+        {
+          "@type": "Organization",
+          name: "Nismara Airlines",
+          url: `${SITE_ORIGIN}/airlines`,
+          description: "Divisi maskapai penerbangan virtual Nismara Group.",
+        },
+        {
+          "@type": "Organization",
+          name: "Nismara Racing",
+          url: "https://racing.nismara.web.id",
+          description: "Divisi e-motorsport dan balap virtual Nismara Group.",
+        },
+        {
+          "@type": "Organization",
+          name: "Nismara World",
+          url: `${SITE_ORIGIN}/fishingclub`,
+          description:
+            "Ekosistem subdivisi gim simulasi dan dunia terbuka (Rice Kencur, BLCK, Nismara Farm, Nismara Fishing Club).",
+        },
       ],
     },
     {

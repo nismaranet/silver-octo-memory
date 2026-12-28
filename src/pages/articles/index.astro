@@ -17,11 +17,34 @@ const formatDate = (dateString: string) => {
   if (!dateString) return 'No Date';
   return new Date(dateString).toLocaleDateString('id-ID').replace(/-/g, '.');
 };
+
+const siteOrigin = (Astro.site ? Astro.site.origin : 'https://nismara.web.id').replace(/\/+$/, '');
+const articlesJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Articles & Publications | Nismara Group',
+      description:
+        'Berita, pengumuman, laporan, dan artikel terbaru dari divisi-divisi Nismara Group seputar dunia game simulasi.',
+      url: `${siteOrigin}/articles`,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: siteOrigin },
+        { '@type': 'ListItem', position: 2, name: 'Articles', item: `${siteOrigin}/articles` },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout animeFooter={true}
-  title="Articles & Publications - Nismara Group"
+  title="Articles & Publications | Nismara Group"
   description="Baca berita, laporan, dan artikel terbaru dari divisi-divisi Nismara Group seputar dunia game simulasi."
+  jsonLd={articlesJsonLd}
 >
   <main class="bg-white dark:bg-[#050505] transition-colors min-h-screen pb-32">
     

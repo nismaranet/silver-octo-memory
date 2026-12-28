@@ -3,12 +3,49 @@ import Layout from '../layouts/Layout.astro';
 import { getFleet, urlFor } from '../utils/sanity';
 
 const fleetData = await getFleet();
+const siteOrigin = (Astro.site ? Astro.site.origin : 'https://nismara.web.id').replace(/\/+$/, '');
+const airlinesJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: 'Nismara Airlines | Nismara Group',
+      description:
+        'Nismara Airlines adalah maskapai penerbangan virtual di bawah Nismara Group lengkap dengan daftar armada pesawat.',
+      url: `${siteOrigin}/airlines`,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: siteOrigin },
+        { '@type': 'ListItem', position: 2, name: 'Nismara Airlines', item: `${siteOrigin}/airlines` },
+      ],
+    },
+    ...(Array.isArray(fleetData) && fleetData.length > 0
+      ? [
+          {
+            '@type': 'ItemList',
+            name: 'Armada Pesawat Nismara Airlines',
+            itemListElement: fleetData
+              .filter((a: any) => a?.slug?.current)
+              .map((a: any, idx: number) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: a.name,
+                url: `${siteOrigin}/airlines/fleet/${a.slug.current}`,
+              })),
+          },
+        ]
+      : []),
+  ],
+};
 
 // We no longer fetch FSHub data on the server (build time).
 // The page is purely static for FSHub, and data is fetched dynamically on the client side from our cached Hybrid API.
 ---
 
-<Layout title="Nismara Airlines - Elevate Your Journey" description="Nismara Airlines adalah maskapai virtual premium dari Nismara Group. Jelajahi armada eksklusif kami, rute penerbangan, dan nikmati pengalaman virtual aviasi terbaik." hideFooter={true} noPaddingTop={true} navTheme="airlines">
+<Layout title="Nismara Airlines - Elevate Your Journey" description="Nismara Airlines adalah maskapai virtual premium dari Nismara Group. Jelajahi armada eksklusif kami, rute penerbangan, dan nikmati pengalaman virtual aviasi terbaik." jsonLd={airlinesJsonLd} hideFooter={true} noPaddingTop={true} navTheme="airlines">
   <!-- Specific Styles for Airlines Page -->
   <style>
     /* Force specific theme for Airlines (Midnight Blue & Champagne) */
