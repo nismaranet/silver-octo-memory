@@ -9,6 +9,10 @@ export const GET: APIRoute = async () => {
           {
             href: "https://nismara.web.id/llms.txt",
             type: "text/plain"
+          },
+          {
+            href: "https://transport.nismara.web.id/llms-full.txt",
+            type: "text/plain"
           }
         ],
         "alternate": [
@@ -24,6 +28,10 @@ export const GET: APIRoute = async () => {
           {
             href: "https://transport.nismara.web.id/llms.txt",
             type: "text/plain"
+          },
+          {
+            href: "https://transport.nismara.web.id/llms-full.txt",
+            type: "text/plain"
           }
         ]
       },
@@ -32,6 +40,10 @@ export const GET: APIRoute = async () => {
         "service-doc": [
           {
             href: "https://transport.nismara.web.id/llms.txt",
+            type: "text/plain"
+          },
+          {
+            href: "https://transport.nismara.web.id/llms-full.txt",
             type: "text/plain"
           }
         ]
