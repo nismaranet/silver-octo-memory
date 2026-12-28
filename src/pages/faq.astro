@@ -1,32 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { GROUP_FAQS } from '../data/faqData';
 
-const faqs = [
-  {
-    q: 'Bagaimana cara bergabung dengan Nismara?',
-    a: 'Sangat mudah! Anda hanya perlu mendaftarkan diri melalui halaman "Join Us" atau bergabung langsung ke server Discord kami. Sistem rekrutmen kami saat ini terpusat di Discord untuk memudahkan komunikasi antar-staf dan anggota baru.'
-  },
-  {
-    q: 'Apakah harus punya full DLC map untuk bergabung di divisi Transport?',
-    a: 'Tidak. Anda cukup memiliki game base/original Euro Truck Simulator 2 atau American Truck Simulator di akun Steam Anda. DLC bersifat opsional dan tidak diwajibkan untuk menjadi anggota Nismara Transport.'
-  },
-  {
-    q: 'Apakah bergabung di Nismara Group dipungut biaya?',
-    a: 'Sama sekali tidak. Seluruh layanan, keanggotaan, dan ekosistem Nismara Group bersifat 100% gratis. Kami adalah komunitas hobi yang mengedepankan persaudaraan dan profesionalisme dalam dunia simulasi virtual.'
-  },
-  {
-    q: 'Apa itu Nismara Transport dan Nismara Racing?',
-    a: 'Nismara Transport adalah divisi logistik dan transportasi penumpang (VTC) tempat para penggemar game truk/bus berkumpul dan berkonvoi bersama. Sementara itu, Nismara Racing adalah divisi e-motorsport kompetitif kami yang mewakili nama Nismara di berbagai turnamen balap virtual tingkat tinggi.'
-  },
-  {
-    q: 'Game apa saja yang bernaung di bawah Nismara World?',
-    a: 'Nismara World menaungi subdivisi game non-otomotif dan dunia terbuka, termasuk Rice Kencur untuk ekosistem komunitas Minecraft, BLCK untuk game aksi terpusat seperti GTA V, Nismara Farm untuk para penggemar Farming Simulator, dan Nismara Fishing Club untuk komunitas Fishing Planet.'
-  },
-  {
-    q: 'Saya mengalami masalah teknis saat mengakses layanan. Ke mana saya harus melapor?',
-    a: 'Silakan bergabung dengan server Discord kami dan buat "Support Ticket" di kanal bantuan khusus yang telah disediakan. Tim staf dan dukungan teknis kami bersiaga 24/7 untuk membantu segala kendala teknis Anda.'
-  }
-];
+const faqs = GROUP_FAQS;
 const siteOrigin = (Astro.site ? Astro.site.origin : "https://nismara.web.id").replace(/\/+$/, "");
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -55,7 +31,7 @@ const faqJsonLd = {
 
 <Layout 
   title="FAQ | Nismara Group"
-  description="Temukan jawaban atas pertanyaan yang paling sering diajukan seputar Nismara Group, cara bergabung, dan aturan komunitas."
+  description="Temukan jawaban seputar Nismara Group, cara bergabung, Nismara Transport, Airlines, Racing, Radio, Fishing Club, Bot Natasya, dan layanan komunitas."
   jsonLd={faqJsonLd}
 >
   <main class="bg-gray-50 dark:bg-black transition-colors min-h-screen pt-32 pb-32">
